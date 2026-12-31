@@ -1,37 +1,378 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIRTUS SHOP — Plataforma & Loja</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIRTUS SHOP v0.9.0-beta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0b0d0e;
+      --bg-surface: #121517;
+      --bg-elevated: #181c1f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #00e676;
+      --accent-dark: #00b25c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: #f3f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, input, select, textarea, [role="button"], .cursor-pointer {
+      touch-action: manipulation;
+    }
+
+    /* Strict closed state for every overlay, drawer, and modal */
+    .overlay-hidden,
+    .modal-hidden {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    #left-drawer-backdrop:not(.overlay-hidden),
+    #modal-product:not(.overlay-hidden),
+    #modal-auth:not(.overlay-hidden),
+    #modal-ai:not(.overlay-hidden),
+    #modal-cart:not(.overlay-hidden),
+    #modal-social-profile:not(.overlay-hidden),
+    #modal-gallery-perm:not(.overlay-hidden),
+    #modal-story-viewer:not(.overlay-hidden),
+    #modal-ig-composer:not(.overlay-hidden) {
+      display: flex !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    /* Virtus Social themes */
+    .vr-colorful {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(236, 72, 153, 0.32), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(124, 58, 237, 0.28), transparent 48%),
+        #0b0d0e;
+      color: #ffffff;
+    }
+    .vr-dark {
+      background: #000000;
+      color: #f3f4f6;
+    }
+    .vr-light {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .vr-light .vr-surface {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: #0f172a !important;
+    }
+    .vr-light .vr-muted {
+      color: #475569 !important;
+    }
+    .vr-light .vr-top-bar,
+    .vr-light .vr-bottom-bar {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+      color: #0f172a !important;
+    }
+
+    /* Theme-aware Social Profile card (.vr-card) & Bottom Bar (#social-bottom-bar) */
+    .vr-colorful .vr-card {
+      background: linear-gradient(160deg, rgba(38, 19, 54, 0.88) 0%, rgba(22, 13, 35, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .vr-dark .vr-card {
+      background: #0d0d10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f3f4f6;
+    }
+    .vr-light .vr-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+    .vr-colorful .vr-bottom-bar {
+      background: rgba(26, 16, 38, 0.95) !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      color: #ffffff !important;
+    }
+    .vr-dark .vr-bottom-bar {
+      background: rgba(5, 5, 7, 0.96) !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      color: #f3f4f6 !important;
+    }
+    .vr-light .vr-bottom-bar {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: #0f172a !important;
+    }
+    .vr-light .vr-bottom-bar .social-sub-btn {
+      color: #334155;
+    }
+    .vr-light .vr-bottom-bar .social-sub-btn.is-active {
+      color: #0f172a;
+    }
+    .vr-colorful .vr-input,
+    .vr-dark .vr-input {
+      background: rgba(15, 10, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .vr-light .vr-input {
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+
+    /* Story ring */
+    .story-ring-grad {
+      background: conic-gradient(from 0deg, #f59e0b, #ec4899, #8b5cf6, #f59e0b);
+    }
+
+    /* Instagram-style composer right toolbar & effects */
+    .igc-tool-label {
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    #igc-right-toolbar.is-collapsed .igc-tool-label {
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+    }
+    #igc-right-toolbar.is-collapsed #btn-igc-collapse-tools {
+      transform: rotate(180deg);
+    }
+    .igc-filter-normal { filter: none; }
+    .igc-filter-vivid { filter: saturate(1.55) contrast(1.12); }
+    .igc-filter-bw { filter: grayscale(1) contrast(1.15); }
+    .igc-filter-gold { filter: sepia(0.45) saturate(1.4) brightness(1.06); }
+    .igc-filter-neon { filter: hue-rotate(25deg) saturate(1.75) contrast(1.18); }
+    .igc-effect-vignette { box-shadow: inset 0 0 80px 18px rgba(0, 0, 0, 0.72); }
+    .igc-effect-glow { box-shadow: inset 0 0 42px 8px rgba(236, 72, 153, 0.45), inset 0 0 18px 2px rgba(251, 191, 36, 0.35); }
+    .igc-effect-frame { border: 6px solid rgba(255, 255, 255, 0.85); }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272b30;
+      border-radius: 9999px;
+    }
+
+    /* Exclusive Golden Profile Theme for Virtus (ID ∞) */
+    .golden-profile-card {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.22), rgba(18, 21, 23, 0.98) 65%);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(253, 230, 138, 0.28);
+    }
+
+    .golden-avatar-ring {
+      background: conic-gradient(from 0deg, #fde68a, #f59e0b, #b45309, #fde68a);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+    }
+
+    .golden-id-pill {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+      color: #0b0d0e;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.55)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.95)); transform: scale(1.04); }
+    }
+    .gold-badge-shimmer {
+      animation: goldShimmer 2.8s ease-in-out infinite;
+    }
+
+    /* Notícia Dourada */
+    .destaque-dourado {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.28) 0%, rgba(18, 21, 23, 0.98) 55%, rgba(245, 158, 11, 0.18) 100%);
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.18);
+    }
+
+    /* Payment Marquee Animation */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: virtusMarquee 22s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes virtusMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Admin tab active state */
+    .admin-tab-btn.active {
+      background: rgba(0, 230, 118, 0.14);
+      border-color: rgba(0, 230, 118, 0.55);
+      color: #00e676;
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand-wrap">
-      <span class="brand-badge">VIRTUS</span>
-      <div>
-        <h1 class="brand-title">VIRTUS SHOP</h1>
-        <p class="brand-sub">Loja, Social, Reels, Marketplace, Conta &amp; Admin</p>
+<body class="min-h-screen bg-[#0b0d0e] text-gray-100 overflow-x-hidden">
+
+  <!-- Strictly hidden reusable file inputs -->
+  <input type="file" id="prof-photo-file" accept="image/*" class="hidden" style="display:none" />
+  <input type="file" id="banner-photo-file" accept="image/*" class="hidden" style="display:none" />
+  <input type="file" id="story-gallery-file" accept="image/*,video/*" class="hidden" style="display:none" />
+  <input type="file" id="ig-composer-gallery-file" accept="image/*,video/*" multiple class="hidden" style="display:none" />
+  <input type="file" id="ig-composer-camera-file" accept="image/*,video/*" capture="environment" class="hidden" style="display:none" />
+
+  <!-- Top Header Bar (VIRTUS SHOP) -->
+  <header id="site-header" class="sticky top-0 z-40 w-full bg-[#0b0d0e]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="btn-open-drawer" type="button" aria-label="Abrir menu" class="w-10 h-10 shrink-0 rounded-xl bg-[#121517] border border-white/10 flex items-center justify-center text-gray-100 hover:border-[#00e676]/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button id="btn-brand-home" type="button" class="flex items-center gap-2 min-w-0 text-left cursor-pointer">
+          <span class="w-9 h-9 shrink-0 rounded-full bg-[#121517] border border-[#00e676]/50 flex items-center justify-center font-black text-sm text-[#00e676] tracking-tighter">VS</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">
+            <span class="text-white">VIRTUS</span> <span class="text-[#00e676]">SHOP</span>
+          </span>
+        </button>
       </div>
-    </div>
-    <div class="header-actions">
-      <button id="themeToggle" class="btn-outline" type="button">Tema Claro/Escuro</button>
-      <span id="userIdBadge" class="id-pill">ID #2487</span>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-header-cart" type="button" class="h-10 px-3 rounded-xl bg-[#121517] border border-white/10 flex items-center gap-1.5 text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 transition cursor-pointer">
+          <span>🛒</span>
+          <span id="header-cart-count" class="text-[#00e676] font-bold">0</span>
+        </button>
+
+        <button id="btn-header-auth" type="button" class="h-10 px-3 sm:px-4 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs sm:text-sm whitespace-nowrap hover:bg-[#00c865] transition cursor-pointer">
+          Entrar
+        </button>
+
+        <button id="btn-header-admin" type="button" class="hidden h-10 px-3 sm:px-4 rounded-xl font-extrabold text-xs sm:text-sm whitespace-nowrap transition golden-id-pill cursor-pointer">
+          👑 <span class="hidden sm:inline">Painel </span>ADM
+        </button>
+      </div>
     </div>
   </header>
 
-  <nav class="module-tabs" aria-label="Módulos Virtus">
-    <button class="tab-btn active" data-tab="shop" type="button">Virtus Shop</button>
-    <button class="tab-btn" data-tab="social" type="button">Virtus Social</button>
-    <button class="tab-btn" data-tab="reels" type="button">Virtus Reels</button>
-    <button class="tab-btn" data-tab="marketplace" type="button">Virtus Marketplace</button>
-    <button class="tab-btn" data-tab="conta" type="button">Virtus Conta</button>
-    <button class="tab-btn" data-tab="admin" type="button">Virtus Admin</button>
-  </nav>
+  <!-- Left Navigation Drawer -->
+  <div id="left-drawer-backdrop" class="overlay-hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm">
+    <aside class="w-[84vw] max-w-xs h-full bg-[#121517] border-r border-white/10 flex flex-col justify-between overflow-y-auto p-4">
+      <div>
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-[#0b0d0e] border border-[#00e676]/60 flex items-center justify-center font-black text-xs text-[#00e676]">VS</span>
+            <span class="font-bold text-sm text-white">Menu Virtus</span>
+          </div>
+          <button id="btn-close-drawer" type="button" class="w-8 h-8 rounded-lg bg-[#181c1f] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white cursor-pointer">✕</button>
+        </div>
 
-  <main id="appRoot" class="container"></main>
+        <div id="drawer-marketplace-menu">
+          <button id="btn-drawer-user-orb" type="button" class="w-full p-3 mb-4 rounded-2xl bg-[#181c1f] border border-white/10 hover:border-[#00e676]/50 transition flex flex-col items-center text-center gap-2 cursor-pointer">
+            <div id="drawer-avatar-ring" class="w-16 h-16 rounded-full p-[2px] bg-[#00e676]/60 flex items-center justify-center overflow-hidden">
+              <div id="drawer-avatar-inner" class="w-full h-full rounded-full bg-[#0b0d0e] flex items-center justify-center font-black text-xl text-[#00e676] overflow-hidden">V</div>
+            </div>
+            <div class="min-w-0 w-full">
+              <p id="drawer-user-name" class="font-bold text-sm text-white truncate">Visitante</p>
+              <p id="drawer-user-id" class="text-[11px] font-semibold text-[#00e676] mt-0.5">ID ---</p>
+            </div>
+          </button>
 
-  <script src="app.js"></script>
-</body>
-</html>
+          <div class="space-y-2 mb-4">
+            <button type="button" data-nav="marketplace" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>🛍️ Marketplace</span><span class="text-xs text-gray-500">→</span>
+            </button>
+            <button type="button" data-nav="social" class="w-full px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/50 text-left text-sm font-bold text-amber-300 hover:bg-amber-500/25 flex items-center justify-between cursor-pointer">
+              <span>✦ Virtus Social</span><span class="text-xs text-amber-400">Reels →</span>
+            </button>
+            <button type="button" data-nav="plans" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>🏅 Planos & Selos</span><span class="text-xs text-gray-500">→</span>
+            </button>
+            <button type="button" data-nav="profile" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>👤 Meu Perfil</span><span class="text-xs text-gray-500">→</span>
+            </button>
+            <button id="btn-drawer-ai" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-[#00e676] hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>🤖 Assistente IA</span><span class="text-xs text-[#00e676]">Chat →</span>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 mb-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">Redes Sociais & Contato</p>
+            <div id="drawer-social-links" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+          </div>
+
+          <div id="drawer-admin-section" class="hidden pt-3 border-t border-amber-500/30">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 mb-2">Painel Exclusivo ADM (Virtus • ID ∞)</p>
+            <div class="space-y-1.5 text-xs">
+              <button type="button" data-admin-tab="visao-geral" class="w-full px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-left text-amber-200 hover:bg-amber-500/20 flex justify-between cursor-pointer"><span>◈ Visão Geral</span><span>→</span></button>
+              <button type="button" data-admin-tab="cliques" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>↗ Cliques vs. Compras</span><span>→</span></button>
+              <button type="button" data-admin-tab="atividade" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>⚡ Atividade ao Vivo</span><span>→</span></button>
+              <button type="button" data-admin-tab="vitrine" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>⊞ Vitrine ADM</span><span>→</span></button>
+              <button type="button" data-admin-tab="banners" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>✦ Banners & Foto</span><span>→</span></button>
+              <button type="button" data-admin-tab="avisos" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>📣 Avisos & Novidades</span><span>→</span></button>
+              <button type="button" data-admin-tab="redes" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>🌐 Redes & Contato</span><span>→</span></button>
+              <button type="button" data-admin-tab="roteiro" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>🎬 Roteiro & Vídeo IA</span><span>→</span></button>
+              <button type="button" data-admin-tab="compra-auto" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>⚡ Compra Auto</span><span>→</span></button>
+              <button type="button" data-admin-tab="perfil-adm" class="w-full px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-500/40 text-left text-amber-300 font-bold flex justify-between cursor-pointer"><span>👑 Perfil ADM (ID ∞)</span><span>→</span></button>
+              <button type="button" data-admin-tab="cargos" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-[#00e676] font-semibold flex justify-between cursor-pointer"><span>✓ Cargos & Selos</span><span>→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="drawer-social-only-menu" class="hidden py-6 space-y-3">
+          <p class="text-xs text-gray-400 text-center">Você está no <strong class="text-amber-300">Virtus Social</strong>.</p>
+          <button type="button" data-nav="marketplace" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-[#0b0d0e] font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            <span>🛍️ Voltar ao Marketplace / Vitrine</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-500">
+        <span>VIRTUS SHOP v0.9.0-beta</span>
+        <button id="btn-drawer-logout" type="button" class="hidden text-red-400 hover:text-red-300 font-semibold cursor-pointer">Sair</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="app-main" class="max-w-6xl mx-auto px-3 sm:px-5 py-5 space-y-6">
+
+    <!-- ==================== VIEW 1: MARKETPLACE ==================== -->
+    <section id="view-marketplace" class="space-y-6">
+      <div class="rounded-3xl bg-[#121517] border border-white/10 p-5 sm:p-8 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676] text-xs font-bold mb-4">
+          <span>v0.9.0-beta</span>
+          <span class="text-gray-400">•</span>
+          <span class="text-gray-200">Envio e Compra Direto no Mercado Livre</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight max-w-2xl">
+          Ofertas de <span class="text-[#00e676]">custo-benefício</span> para acelerar o seu dia a dia.
+        </h1>
+        <p class="text-sm text-gray-400 mt-3 max-w-xl leading-relaxed">
+          Curadoria selecionada com cálculo de frete no site e checkout seguro diretamente no <strong class="

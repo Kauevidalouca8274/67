@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    /* Design tokens for VIRTUS SHOP v0.9.0-beta */
     :root {
       --bg-base: #0b0d0e;
       --bg-surface: #121517;
@@ -16,6 +17,9 @@
       --border-subtle: rgba(255, 255, 255, 0.08);
       --accent: #00e676;
       --accent-dark: #00b25c;
+      --gold-1: #fef08a;
+      --gold-2: #facc15;
+      --gold-3: #f59e0b;
     }
 
     * {
@@ -52,7 +56,6 @@
     #modal-auth:not(.overlay-hidden),
     #modal-ai:not(.overlay-hidden),
     #modal-cart:not(.overlay-hidden),
-    #modal-social-profile:not(.overlay-hidden),
     #modal-gallery-perm:not(.overlay-hidden),
     #modal-story-viewer:not(.overlay-hidden),
     #modal-ig-composer:not(.overlay-hidden) {
@@ -61,115 +64,7 @@
       pointer-events: auto !important;
     }
 
-    /* Virtus Social themes */
-    .vr-colorful {
-      background:
-        radial-gradient(circle at 12% 10%, rgba(236, 72, 153, 0.32), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.25), transparent 40%),
-        radial-gradient(circle at 50% 88%, rgba(124, 58, 237, 0.28), transparent 48%),
-        #0b0d0e;
-      color: #ffffff;
-    }
-    .vr-dark {
-      background: #000000;
-      color: #f3f4f6;
-    }
-    .vr-light {
-      background: #f8fafc;
-      color: #0f172a;
-    }
-    .vr-light .vr-surface {
-      background: #ffffff !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
-      color: #0f172a !important;
-    }
-    .vr-light .vr-muted {
-      color: #475569 !important;
-    }
-    .vr-light .vr-top-bar,
-    .vr-light .vr-bottom-bar {
-      background: rgba(255, 255, 255, 0.94) !important;
-      border-color: rgba(15, 23, 42, 0.1) !important;
-      color: #0f172a !important;
-    }
-
-    /* Theme-aware Social Profile card (.vr-card) & Bottom Bar (#social-bottom-bar) */
-    .vr-colorful .vr-card {
-      background: linear-gradient(160deg, rgba(38, 19, 54, 0.88) 0%, rgba(22, 13, 35, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-    }
-    .vr-dark .vr-card {
-      background: #0d0d10;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #f3f4f6;
-    }
-    .vr-light .vr-card {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      color: #0f172a;
-    }
-    .vr-colorful .vr-bottom-bar {
-      background: rgba(26, 16, 38, 0.95) !important;
-      border-color: rgba(255, 255, 255, 0.1) !important;
-      color: #ffffff !important;
-    }
-    .vr-dark .vr-bottom-bar {
-      background: rgba(5, 5, 7, 0.96) !important;
-      border-color: rgba(255, 255, 255, 0.1) !important;
-      color: #f3f4f6 !important;
-    }
-    .vr-light .vr-bottom-bar {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
-      color: #0f172a !important;
-    }
-    .vr-light .vr-bottom-bar .social-sub-btn {
-      color: #334155;
-    }
-    .vr-light .vr-bottom-bar .social-sub-btn.is-active {
-      color: #0f172a;
-    }
-    .vr-colorful .vr-input,
-    .vr-dark .vr-input {
-      background: rgba(15, 10, 24, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
-    .vr-light .vr-input {
-      background: #f1f5f9;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      color: #0f172a;
-    }
-
-    /* Story ring */
-    .story-ring-grad {
-      background: conic-gradient(from 0deg, #f59e0b, #ec4899, #8b5cf6, #f59e0b);
-    }
-
-    /* Instagram-style composer right toolbar & effects */
-    .igc-tool-label {
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-    }
-    #igc-right-toolbar.is-collapsed .igc-tool-label {
-      opacity: 0;
-      transform: translateX(8px);
-      pointer-events: none;
-    }
-    #igc-right-toolbar.is-collapsed #btn-igc-collapse-tools {
-      transform: rotate(180deg);
-    }
-    .igc-filter-normal { filter: none; }
-    .igc-filter-vivid { filter: saturate(1.55) contrast(1.12); }
-    .igc-filter-bw { filter: grayscale(1) contrast(1.15); }
-    .igc-filter-gold { filter: sepia(0.45) saturate(1.4) brightness(1.06); }
-    .igc-filter-neon { filter: hue-rotate(25deg) saturate(1.75) contrast(1.18); }
-    .igc-effect-vignette { box-shadow: inset 0 0 80px 18px rgba(0, 0, 0, 0.72); }
-    .igc-effect-glow { box-shadow: inset 0 0 42px 8px rgba(236, 72, 153, 0.45), inset 0 0 18px 2px rgba(251, 191, 36, 0.35); }
-    .igc-effect-frame { border: 6px solid rgba(255, 255, 255, 0.85); }
-
-    /* Smooth scrollbar */
+    /* Subtle custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -182,40 +77,46 @@
       border-radius: 9999px;
     }
 
-    /* Exclusive Golden Profile Theme for Virtus (ID ∞) */
+    /* Neon gold profile styling for Virtus (ID ∞) */
     .golden-profile-card {
-      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.22), rgba(18, 21, 23, 0.98) 65%);
-      border: 1.5px solid rgba(245, 158, 11, 0.65);
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(253, 230, 138, 0.28);
+      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.24), rgba(18, 21, 23, 0.98) 65%);
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.2), inset 0 1px 0 rgba(254, 240, 138, 0.35);
     }
 
     .golden-avatar-ring {
-      background: conic-gradient(from 0deg, #fde68a, #f59e0b, #b45309, #fde68a);
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+      background: conic-gradient(from 0deg, #fef08a, #facc15, #f59e0b, #fef08a);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
     }
 
     .golden-id-pill {
-      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #f59e0b 100%);
       color: #0b0d0e;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
     }
 
-    @keyframes goldShimmer {
-      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.55)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.95)); transform: scale(1.04); }
+    @keyframes goldNeonPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.55));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 10px rgba(254, 240, 138, 1)) drop-shadow(0 0 20px rgba(250, 204, 21, 0.85));
+        transform: scale(1.05);
+      }
     }
     .gold-badge-shimmer {
-      animation: goldShimmer 2.8s ease-in-out infinite;
+      animation: goldNeonPulse 2.4s ease-in-out infinite;
     }
 
-    /* Notícia Dourada */
+    /* Notícia Dourada banner */
     .destaque-dourado {
-      background: linear-gradient(135deg, rgba(180, 83, 9, 0.28) 0%, rgba(18, 21, 23, 0.98) 55%, rgba(245, 158, 11, 0.18) 100%);
-      border: 1.5px solid #f59e0b;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.18);
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.28) 0%, rgba(18, 21, 23, 0.98) 55%, rgba(250, 204, 21, 0.2) 100%);
+      border: 1.5px solid #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.2);
     }
 
-    /* Payment Marquee Animation */
+    /* Payment marquee animation */
     .marquee-track {
       display: flex;
       width: max-content;
@@ -235,18 +136,137 @@
       border-color: rgba(0, 230, 118, 0.55);
       color: #00e676;
     }
+
+    /* Story ring states */
+    .story-ring-active {
+      background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6);
+      padding: 2.5px;
+    }
+    .story-ring-idle {
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      padding: 2px;
+    }
+
+    /* Virtus Social themes: Colorido / Preto / Branco */
+    .vr-colorful {
+      --vr-bg: linear-gradient(155deg, #2a0a3b 0%, #58124b 38%, #7c2d12 72%, #1e1b4b 100%);
+      --vr-surface: rgba(255, 255, 255, 0.11);
+      --vr-surface-strong: rgba(255, 255, 255, 0.18);
+      --vr-border: rgba(255, 255, 255, 0.22);
+      --vr-text: #ffffff;
+      --vr-muted: #fde68a;
+      background: var(--vr-bg);
+      color: var(--vr-text);
+    }
+
+    .vr-dark {
+      --vr-bg: #050507;
+      --vr-surface: #121216;
+      --vr-surface-strong: #1c1c22;
+      --vr-border: rgba(255, 255, 255, 0.14);
+      --vr-text: #f9fafb;
+      --vr-muted: #9ca3af;
+      background: var(--vr-bg);
+      color: var(--vr-text);
+    }
+
+    .vr-light {
+      --vr-bg: #ffffff;
+      --vr-surface: #f4f4f6;
+      --vr-surface-strong: #e9e9ee;
+      --vr-border: rgba(15, 23, 42, 0.14);
+      --vr-text: #0f172a;
+      --vr-muted: #475569;
+      background: var(--vr-bg);
+      color: var(--vr-text);
+    }
+
+    #view-social.vr-colorful .vr-card,
+    #view-social.vr-dark .vr-card,
+    #view-social.vr-light .vr-card {
+      background: var(--vr-surface);
+      border-color: var(--vr-border);
+      color: var(--vr-text);
+    }
+
+    #view-social.vr-colorful .vr-subcard,
+    #view-social.vr-dark .vr-subcard,
+    #view-social.vr-light .vr-subcard {
+      background: var(--vr-surface-strong);
+      border-color: var(--vr-border);
+      color: var(--vr-text);
+    }
+
+    #view-social.vr-colorful .vr-muted,
+    #view-social.vr-dark .vr-muted,
+    #view-social.vr-light .vr-muted {
+      color: var(--vr-muted);
+    }
+
+    .vr-theme-pill.is-active {
+      outline: 2px solid #f472b6;
+      outline-offset: 1px;
+      transform: scale(1.03);
+    }
+
+    /* Theme-aware 5-icon bottom bar */
+    #social-bottom-bar.vr-bar-colorful {
+      background: rgba(24, 11, 38, 0.94);
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    #social-bottom-bar.vr-bar-dark {
+      background: rgba(8, 8, 12, 0.96);
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: #f9fafb;
+    }
+    #social-bottom-bar.vr-bar-light {
+      background: rgba(255, 255, 255, 0.96);
+      border-top-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+
+    .social-avatar-gradient-ring {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #8b5cf6 100%);
+      padding: 2px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Instagram-style composer right toolbar & filters */
+    .igc-tool-label {
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    #igc-right-toolbar.is-collapsed .igc-tool-label {
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+    }
+    #igc-right-toolbar.is-collapsed #btn-igc-collapse-tools {
+      transform: rotate(180deg);
+    }
+    .igc-filter-normal { filter: none; }
+    .igc-filter-vivid { filter: saturate(1.55) contrast(1.12); }
+    .igc-filter-bw { filter: grayscale(1) contrast(1.15); }
+    .igc-filter-gold { filter: sepia(0.45) saturate(1.4) brightness(1.06); }
+    .igc-filter-neon { filter: hue-rotate(25deg) saturate(1.75) contrast(1.18); }
+    .igc-effect-vignette { box-shadow: inset 0 0 80px 18px rgba(0, 0, 0, 0.72); }
+    .igc-effect-glow { box-shadow: inset 0 0 42px 8px rgba(236, 72, 153, 0.45), inset 0 0 18px 2px rgba(250, 204, 21, 0.35); }
+    .igc-effect-frame { border: 6px solid rgba(255, 255, 255, 0.85); }
   </style>
 </head>
-<body class="min-h-screen bg-[#0b0d0e] text-gray-100 overflow-x-hidden">
+<body class="min-h-screen bg-[#0b0d0e] text-gray-100 overflow-x-hidden pb-20">
 
-  <!-- Strictly hidden reusable file inputs -->
+  <!-- Hidden file inputs -->
   <input type="file" id="prof-photo-file" accept="image/*" class="hidden" style="display:none" />
-  <input type="file" id="banner-photo-file" accept="image/*" class="hidden" style="display:none" />
   <input type="file" id="story-gallery-file" accept="image/*,video/*" class="hidden" style="display:none" />
-  <input type="file" id="ig-composer-gallery-file" accept="image/*,video/*" multiple class="hidden" style="display:none" />
-  <input type="file" id="ig-composer-camera-file" accept="image/*,video/*" capture="environment" class="hidden" style="display:none" />
+  <input type="file" id="igc-gallery-file" accept="image/*,video/*" multiple class="hidden" style="display:none" />
+  <input type="file" id="igc-camera-file" accept="image/*,video/*" capture="environment" class="hidden" style="display:none" />
 
-  <!-- Top Header Bar (VIRTUS SHOP) -->
+  <!-- Top Header Bar for Marketplace / Planos / Perfil / ADM -->
   <header id="site-header" class="sticky top-0 z-40 w-full bg-[#0b0d0e]/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -328,7 +348,7 @@
           </div>
 
           <div id="drawer-admin-section" class="hidden pt-3 border-t border-amber-500/30">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 mb-2">Painel Exclusivo ADM (Virtus • ID ∞)</p>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">Painel Exclusivo ADM (Virtus • ID ∞)</p>
             <div class="space-y-1.5 text-xs">
               <button type="button" data-admin-tab="visao-geral" class="w-full px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-left text-amber-200 hover:bg-amber-500/20 flex justify-between cursor-pointer"><span>◈ Visão Geral</span><span>→</span></button>
               <button type="button" data-admin-tab="cliques" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>↗ Cliques vs. Compras</span><span>→</span></button>
@@ -345,9 +365,10 @@
           </div>
         </div>
 
+        <!-- Drawer in Virtus Social: return to Marketplace / Vitrine -->
         <div id="drawer-social-only-menu" class="hidden py-6 space-y-3">
           <p class="text-xs text-gray-400 text-center">Você está no <strong class="text-amber-300">Virtus Social</strong>.</p>
-          <button type="button" data-nav="marketplace" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-[#0b0d0e] font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" data-nav="marketplace" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-300 text-[#0b0d0e] font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
             <span>🛍️ Voltar ao Marketplace / Vitrine</span>
           </button>
         </div>
@@ -361,18 +382,14 @@
   </div>
 
   <!-- MAIN CONTENT -->
-  <main id="app-main" class="max-w-6xl mx-auto px-3 sm:px-5 py-5 space-y-6">
+  <main id="site-main" class="w-full">
 
-    <!-- ==================== VIEW 1: MARKETPLACE ==================== -->
-    <section id="view-marketplace" class="space-y-6">
-      <div class="rounded-3xl bg-[#121517] border border-white/10 p-5 sm:p-8 relative overflow-hidden">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676] text-xs font-bold mb-4">
-          <span>v0.9.0-beta</span>
-          <span class="text-gray-400">•</span>
-          <span class="text-gray-200">Envio e Compra Direto no Mercado Livre</span>
-        </div>
-        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight max-w-2xl">
-          Ofertas de <span class="text-[#00e676]">custo-benefício</span> para acelerar o seu dia a dia.
-        </h1>
-        <p class="text-sm text-gray-400 mt-3 max-w-xl leading-relaxed">
-          Curadoria selecionada com cálculo de frete no site e checkout seguro diretamente no <strong class="
+    <!-- ==================== VIEW 1: VIRTUS SOCIAL (DEFAULT FULL-SCREEN) ==================== -->
+    <section id="view-social" class="vr-colorful w-full min-h-screen pb-24">
+      <div class="w-full px-3 sm:px-5 pt-3 space-y-4">
+
+        <!-- Top Instagram-like Bar: ☰ | + | Virtus Social | ♡ -->
+        <div class="vr-card rounded-2xl border px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-social-open-drawer" type="button" aria-label="Abrir menu" class="vr-subcard w-9 h-9 rounded-full border flex items-center justify-center text-base font-bold cursor-pointer">☰</button>
+            <button id="btn-social-

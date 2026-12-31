@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIRTUS SHOP v0.9.0-beta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Design tokens for VIRTUS SHOP v0.9.0-beta */
+    :root {
+      --bg-base: #0b0d0e;
+      --bg-surface: #121517;
+      --bg-elevated: #181c1f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #00e676;
+      --accent-dark: #00b25c;
+      --gold-1: #fef08a;
+      --gold-2: #facc15;
+      --gold-3: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: #f3f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, input, select, textarea, [role="button"], .cursor-pointer {
+      touch-action: manipulation;
+    }
+
+    /* Strict closed state for every overlay, drawer, and modal */
+    .overlay-hidden,
+    .modal-hidden {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    #left-drawer-backdrop:not(.overlay-hidden),
+    #modal-product:not(.overlay-hidden),
+    #modal-auth:not(.overlay-hidden),
+    #modal-ai:not(.overlay-hidden),
+    #modal-cart:not(.overlay-hidden),
+    #modal-gallery-perm:not(.overlay-hidden),
+    #modal-story-viewer:not(.overlay-hidden),
+    #modal-ig-composer:not(.overlay-hidden) {
+      display: flex !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0d0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272b30;
+      border-radius: 9999px;
+    }
+
+    /* Neon gold profile styling for Virtus (ID ∞) */
+    .golden-profile-card {
+      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.24), rgba(18, 21, 23, 0.98) 65%);
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.2), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+    }
+
+    .golden-avatar-ring {
+      background: conic-gradient(from 0deg, #fef08a, #facc15, #f59e0b, #fef08a);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
+    }
+
+    .golden-id-pill {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #f59e0b 100%);
+      color: #0b0d0e;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+    }
+
+    @keyframes goldNeonPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.55));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 10px rgba(254, 240, 138, 1)) drop-shadow(0 0 20px rgba(250, 204, 21, 0.85));
+        transform: scale(1.05);
+      }
+    }
+    .gold-badge-shimmer {
+      animation: goldNeonPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Notícia Dourada banner */
+    .destaque-dourado {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.28) 0%, rgba(18, 21, 23, 0.98) 55%, rgba(250, 204, 21, 0.2) 100%);
+      border: 1.5px solid #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.2);
+    }
+
+    /* Payment marquee animation */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: virtusMarquee 22s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes virtusMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Admin tab active state */
+    .admin-tab-btn.active {
+      background: rgba(0, 230, 118, 0.14);
+      border-color: rgba(0, 230, 118, 0.55);
+      color: #00e676;
+    }
+
+    /* Story ring states */
+    .story-ring-active {
+      background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6);
+      padding: 2.5px;
+    }
+    .story-ring-idle {
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      padding: 2px;
+    }
+
+    /* Virtus Social themes: Colorido / Preto / Branco */
+    .vr-colorful {
+      --vr-bg: linear-gradient(155deg, #2a0a3b 0%, #58124b 38%, #7c2d12 72%, #1e1b4b 100%);
+      --vr-surface: rgba(255, 255, 255, 0.11);
+      --vr-surface-strong: rgba(255, 255, 255, 0.18);
+      --vr-border: rgba(255, 255, 255, 0.22);
+      --vr-text: #ffffff;
+      --vr-muted: #fde68a;
+      background: var(--vr-bg);
+      color: var(--vr-text);
+    }
+
+    .vr-dark {
+      --vr-bg: #050507;
+      --vr-surface: #121216;
+      --vr-surface-strong: #1c1c22;
+      --vr-border: rgba(255, 255, 255, 0.14);
+      --vr-text: #f9fafb;
+      --vr-muted: #9ca3af;
+      background: var(--vr-bg);
+      color: var(--vr-text);
+    }
+
+    .vr-light {
+      --vr-bg: #ffffff;
+      --vr-surface: #f4f4f6;
+      --vr-surface-strong: #e9e9ee;
+      --vr-border: rgba(15, 23, 42, 0.14);
+      --vr-text: #0f172a;
+      --vr-muted: #475569;
+      background: var(--vr-bg);
+      color: var(--vr-text);
+    }
+
+    #view-social.vr-colorful .vr-card,
+    #view-social.vr-dark .vr-card,
+    #view-social.vr-light .vr-card {
+      background: var(--vr-surface);
+      border-color: var(--vr-border);
+      color: var(--vr-text);
+    }
+
+    #view-social.vr-colorful .vr-subcard,
+    #view-social.vr-dark .vr-subcard,
+    #view-social.vr-light .vr-subcard {
+      background: var(--vr-surface-strong);
+      border-color: var(--vr-border);
+      color: var(--vr-text);
+    }
+
+    #view-social.vr-colorful .vr-muted,
+    #view-social.vr-dark .vr-muted,
+    #view-social.vr-light .vr-muted {
+      color: var(--vr-muted);
+    }
+
+    .vr-theme-pill.is-active {
+      outline: 2px solid #f472b6;
+      outline-offset: 1px;
+      transform: scale(1.03);
+    }
+
+    /* Theme-aware 5-icon bottom bar */
+    #social-bottom-bar.vr-bar-colorful {
+      background: rgba(24, 11, 38, 0.94);
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    #social-bottom-bar.vr-bar-dark {
+      background: rgba(8, 8, 12, 0.96);
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: #f9fafb;
+    }
+    #social-bottom-bar.vr-bar-light {
+      background: rgba(255, 255, 255, 0.96);
+      border-top-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+
+    .social-avatar-gradient-ring {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #8b5cf6 100%);
+      padding: 2px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Instagram-style composer right toolbar & filters */
+    .igc-tool-label {
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    #igc-right-toolbar.is-collapsed .igc-tool-label {
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+    }
+    #igc-right-toolbar.is-collapsed #btn-igc-collapse-tools {
+      transform: rotate(180deg);
+    }
+    .igc-filter-normal { filter: none; }
+    .igc-filter-vivid { filter: saturate(1.55) contrast(1.12); }
+    .igc-filter-bw { filter: grayscale(1) contrast(1.15); }
+    .igc-filter-gold { filter: sepia(0.45) saturate(1.4) brightness(1.06); }
+    .igc-filter-neon { filter: hue-rotate(25deg) saturate(1.75) contrast(1.18); }
+    .igc-effect-vignette { box-shadow: inset 0 0 80px 18px rgba(0, 0, 0, 0.72); }
+    .igc-effect-glow { box-shadow: inset 0 0 42px 8px rgba(236, 72, 153, 0.45), inset 0 0 18px 2px rgba(250, 204, 21, 0.35); }
+    .igc-effect-frame { border: 6px solid rgba(255, 255, 255, 0.85); }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0d0e] text-gray-100 overflow-x-hidden pb-20">
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="prof-photo-file" accept="image/*" class="hidden" style="display:none" />
+  <input type="file" id="story-gallery-file" accept="image/*,video/*" class="hidden" style="display:none" />
+  <input type="file" id="igc-gallery-file" accept="image/*,video/*" multiple class="hidden" style="display:none" />
+  <input type="file" id="igc-camera-file" accept="image/*,video/*" capture="environment" class="hidden" style="display:none" />
+
+  <!-- Top Header Bar for Marketplace / Planos / Perfil / ADM -->
+  <header id="site-header" class="sticky top-0 z-40 w-full bg-[#0b0d0e]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="btn-open-drawer" type="button" aria-label="Abrir menu" class="w-10 h-10 shrink-0 rounded-xl bg-[#121517] border border-white/10 flex items-center justify-center text-gray-100 hover:border-[#00e676]/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button id="btn-brand-home" type="button" class="flex items-center gap-2 min-w-0 text-left cursor-pointer">
+          <span class="w-9 h-9 shrink-0 rounded-full bg-[#121517] border border-[#00e676]/50 flex items-center justify-center font-black text-sm text-[#00e676] tracking-tighter">VS</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">
+            <span class="text-white">VIRTUS</span> <span class="text-[#00e676]">SHOP</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-header-cart" type="button" class="h-10 px-3 rounded-xl bg-[#121517] border border-white/10 flex items-center gap-1.5 text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 transition cursor-pointer">
+          <span>🛒</span>
+          <span id="header-cart-count" class="text-[#00e676] font-bold">0</span>
+        </button>
+
+        <button id="btn-header-auth" type="button" class="h-10 px-3 sm:px-4 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs sm:text-sm whitespace-nowrap hover:bg-[#00c865] transition cursor-pointer">
+          Entrar
+        </button>
+
+        <button id="btn-header-admin" type="button" class="hidden h-10 px-3 sm:px-4 rounded-xl font-extrabold text-xs sm:text-sm whitespace-nowrap transition golden-id-pill cursor-pointer">
+          👑 <span class="hidden sm:inline">Painel </span>ADM
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left Navigation Drawer -->
+  <div id="left-drawer-backdrop" class="overlay-hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm">
+    <aside class="w-[84vw] max-w-xs h-full bg-[#121517] border-r border-white/10 flex flex-col justify-between overflow-y-auto p-4">
+      <div>
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-[#0b0d0e] border border-[#00e676]/60 flex items-center justify-center font-black text-xs text-[#00e676]">VS</span>
+            <span class="font-bold text-sm text-white">Menu Virtus</span>
+          </div>
+          <button id="btn-close-drawer" type="button" class="w-8 h-8 rounded-lg bg-[#181c1f] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white cursor-pointer">✕</button>
+        </div>
+
+        <div id="drawer-marketplace-menu">
+          <button id="btn-drawer-user-orb" type="button" class="w-full p-3 mb-4 rounded-2xl bg-[#181c1f] border border-white/10 hover:border-[#00e676]/50 transition flex flex-col items-center text-center gap-2 cursor-pointer">
+            <div id="drawer-avatar-ring" class="w-16 h-16 rounded-full p-[2px] bg-[#00e676]/60 flex items-center justify-center overflow-hidden">
+              <div id="drawer-avatar-inner" class="w-full h-full rounded-full bg-[#0b0d0e] flex items-center justify-center font-black text-xl text-[#00e676] overflow-hidden">V</div>
+            </div>
+            <div class="min-w-0 w-full">
+              <p id="drawer-user-name" class="font-bold text-sm text-white truncate">Visitante</p>
+              <p id="drawer-user-id" class="text-[11px] font-semibold text-[#00e676] mt-0.5">ID ---</p>
+            </div>
+          </button>
+
+          <div class="space-y-2 mb-4">
+            <button type="button" data-nav="marketplace" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>🛍️ Marketplace</span><span class="text-xs text-gray-500">→</span>
+            </button>
+            <button type="button" data-nav="social" class="w-full px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/50 text-left text-sm font-bold text-amber-300 hover:bg-amber-500/25 flex items-center justify-between cursor-pointer">
+              <span>✦ Virtus Social</span><span class="text-xs text-amber-400">Reels →</span>
+            </button>
+            <button type="button" data-nav="plans" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>🏅 Planos & Selos</span><span class="text-xs text-gray-500">→</span>
+            </button>
+            <button type="button" data-nav="profile" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-gray-100 hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>👤 Meu Perfil</span><span class="text-xs text-gray-500">→</span>
+            </button>
+            <button id="btn-drawer-ai" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-left text-sm font-semibold text-[#00e676] hover:border-[#00e676]/50 flex items-center justify-between cursor-pointer">
+              <span>🤖 Assistente IA</span><span class="text-xs text-[#00e676]">Chat →</span>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 mb-4">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">Redes Sociais & Contato</p>
+            <div id="drawer-social-links" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+          </div>
+
+          <div id="drawer-admin-section" class="hidden pt-3 border-t border-amber-500/30">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">Painel Exclusivo ADM (Virtus • ID ∞)</p>
+            <div class="space-y-1.5 text-xs">
+              <button type="button" data-admin-tab="visao-geral" class="w-full px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-left text-amber-200 hover:bg-amber-500/20 flex justify-between cursor-pointer"><span>◈ Visão Geral</span><span>→</span></button>
+              <button type="button" data-admin-tab="cliques" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>↗ Cliques vs. Compras</span><span>→</span></button>
+              <button type="button" data-admin-tab="atividade" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>⚡ Atividade ao Vivo</span><span>→</span></button>
+              <button type="button" data-admin-tab="vitrine" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>⊞ Vitrine ADM</span><span>→</span></button>
+              <button type="button" data-admin-tab="banners" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>✦ Banners & Foto</span><span>→</span></button>
+              <button type="button" data-admin-tab="avisos" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>📣 Avisos & Novidades</span><span>→</span></button>
+              <button type="button" data-admin-tab="redes" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>🌐 Redes & Contato</span><span>→</span></button>
+              <button type="button" data-admin-tab="roteiro" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>🎬 Roteiro & Vídeo IA</span><span>→</span></button>
+              <button type="button" data-admin-tab="compra-auto" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-gray-200 hover:border-[#00e676]/40 flex justify-between cursor-pointer"><span>⚡ Compra Auto</span><span>→</span></button>
+              <button type="button" data-admin-tab="perfil-adm" class="w-full px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-500/40 text-left text-amber-300 font-bold flex justify-between cursor-pointer"><span>👑 Perfil ADM (ID ∞)</span><span>→</span></button>
+              <button type="button" data-admin-tab="cargos" class="w-full px-3 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-left text-[#00e676] font-semibold flex justify-between cursor-pointer"><span>✓ Cargos & Selos</span><span>→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer in Virtus Social: return to Marketplace / Vitrine -->
+        <div id="drawer-social-only-menu" class="hidden py-6 space-y-3">
+          <p class="text-xs text-gray-400 text-center">Você está no <strong class="text-amber-300">Virtus Social</strong>.</p>
+          <button type="button" data-nav="marketplace" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-300 text-[#0b0d0e] font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            <span>🛍️ Voltar ao Marketplace / Vitrine</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-3 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-500">
+        <span>VIRTUS SHOP v0.9.0-beta</span>
+        <button id="btn-drawer-logout" type="button" class="hidden text-red-400 hover:text-red-300 font-semibold cursor-pointer">Sair</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="site-main" class="w-full">
+
+    <!-- ==================== VIEW 1: VIRTUS SOCIAL (DEFAULT FULL-SCREEN) ==================== -->
+    <section id="view-social" class="vr-colorful w-full min-h-screen pb-24">
+      <div class="w-full px-3 sm:px-5 pt-3 space-y-4">
+
+        <!-- Top Instagram-like Bar: ☰ | + | Virtus Social | ♡ -->
+        <div class="vr-card rounded-2xl border px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-social-open-drawer" type="button" aria-label="Abrir menu" class="vr-subcard w-9 h-9 rounded-full border flex items-center justify-center text-base font-bold cursor-pointer">☰</button>
+            <button id="btn-social-quick-create" type="button" aria-label="Novo post" class="vr-subcard w-9 h-9 rounded-full border flex items-center justify-center text-xl font-bold cursor-pointer">+</button>
+          </div>
+
+          <h2 class="text-base sm:text-xl font-black tracking-tight bg-gradient-to-r from-amber-300 via-pink-500 to-violet-400 bg-clip-text text-transparent truncate">
+            Virtus Social
+          </h2>
+
+          <button id="btn-social-activity-toggle" type="button" aria-label="Atividade" class="vr-subcard w-9 h-9 rounded-full border flex items-center justify-center text-base shrink-0 cursor-pointer">♡</button>
+        </div>
+
+        <!-- Vitrine shortcut + Theme Switcher (Colorido / Preto / Branco) -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" data-nav="marketplace" class="vr-subcard px-3 py-1.5 rounded-full border text-xs font-extrabold cursor-pointer">
+            ← Vitrine
+          </button>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="vr-muted text-[11px] font-bold mr-0.5">Tema:</span>
+            <button type="button" data-vr-theme="colorful" class="vr-theme-pill is-active px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r from-amber-500 via-pink-500 to-violet-600 cursor-pointer">✦ Colorido</button>
+            <button type="button" data-vr-theme="dark" class="vr-theme-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-white bg-black border border-white/25 cursor-pointer">● Preto</button>
+            <button type="button" data-vr-theme="light" class="vr-theme-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-900 bg-white border border-slate-300 cursor-pointer">○ Branco</button>
+          </div>
+        </div>
+
+        <!-- Optional Activity Box -->
+        <div id="social-activity-box" class="hidden vr-card rounded-2xl border p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold">Atividade da sua conta</span>
+            <button id="btn-close-activity-box" type="button" class="vr-muted text-xs font-bold cursor-pointer">Fechar</button>
+          </div>
+          <p id="social-activity-summary" class="vr-muted">Nenhuma atividade recente ainda.</p>
+        </div>
+
+        <!-- SUB-VIEW: HOME -->
+        <div id="social-pane-home" class="space-y-4">
+          <div id="social-stories-bar" class="flex items-start gap-4 overflow-x-auto pb-2"></div>
+
+          <div class="vr-card rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-violet-500 text-white text-xs font-black flex items-center justify-center shrink-0">✓</span>
+              <span class="text-xs font-extrabold truncate">Você viu os posts mais recentes das contas que segue.</span>
+            </div>
+            <span id="followed-count-label" class="vr-muted text-[11px] font-bold shrink-0">0 seguindo</span>
+          </div>
+
+          <div id="followed-posts-feed" class="space-y-4"></div>
+          <div id="followed-infinite-sentinel" class="py-2 text-center text-[11px]"></div>
+
+          <div class="flex items-center justify-between px-1 pt-2 border-t border-white/10">
+            <span class="text-xs font-extrabold">Sugestões para você</span>
+            <span class="vr-muted text-[11px] font-semibold">Posts mais antigos</span>
+          </div>
+
+          <div id="suggested-posts-feed" class="space-y-4"></div>
+        </div>
+
+        <!-- SUB-VIEW: REELS -->
+        <div id="social-pane-reels" class="hidden">
+          <div id="reels-fullscreen-stage" class="rounded-3xl bg-black border border-white/15 min-h-[72vh] p-5 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <button id="btn-reel-add-top" type="button" class="w-9 h-9 rounded-full bg-white/10 text-white text-lg font-bold flex items-center justify-center cursor-pointer">+</button>
+              <div class="flex items-center gap-4 text-sm font-extrabold">
+                <span class="text-white border-b-2 border-white pb-0.5">Reels</span>
+                <button id="btn-reel-friends-filter" type="button" class="text-gray-400 cursor-pointer">Amigos</button>
+              </div>
+              <button id="btn-reel-back-home" type="button" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white cursor-pointer">Voltar</button>
+            </div>
+
+            <div class="my-auto py-12 text-center space-y-2">
+              <p class="text-xs font-extrabold uppercase tracking-widest text-gray-400">Reels</p>
+              <p id="reel-empty-message" class="text-lg font-bold text-white">Não tem vídeo ainda</p>
+              <p class="text-xs text-gray-400 max-w-xs mx-auto">Use o botão + ou a aba REELS do compositor para publicar vídeos curtos.</p>
+              <button id="btn-reel-next-slide" type="button" class="mt-3 px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-gray-200 cursor-pointer">Rolar para baixo ↓</button>
+            </div>
+
+            <div class="flex items-end justify-between gap-3">
+              <div class="space-y-1">
+                <p id="reel-author-label" class="text-xs font-bold text-white"></p>
+                <p id="reel-caption-text" class="text-xs text-gray-300 line-clamp-1">Sem legenda de vídeo disponível.</p>
+                <button id="btn-reel-see-more" type="button" class="text-[11px] font-semibold text-gray-400 cursor-pointer">Veja mais</button>
+              </div>
+
+              <div class="flex flex-col items-center gap-3.5 text-white">
+                <button id="btn-reel-like" type="button" class="flex flex-col items-center text-xs cursor-pointer"><span>♡</span><span id="reel-like-count" class="text-[10px]">0</span></button>
+                <button id="btn-reel-comment" type="button" class="flex flex-col items-center text-xs cursor-pointer"><span>💬</span><span id="reel-comment-count" class="text-[10px]">0</span></button>
+                <button id="btn-reel-share" type="button" class="flex flex-col items-center text-xs cursor-pointer"><span>➤</span></button>
+                <button id="btn-reel-save" type="button" class="flex flex-col items-center text-xs cursor-pointer"><span>🔖</span></button>
+                <button id="btn-reel-why" type="button" class="flex flex-col items-center text-xs font-black cursor-pointer" title="Por que estou vendo isso">=</button>
+              </div>
+            </div>
+
+            <div id="reel-why-popover" class="hidden mt-3 p-3 rounded-2xl bg-[#121517]/95 border border-white/15 text-xs text-gray-200">
+              Você está na aba Reels do Virtus Social.
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW: CHAT -->
+        <div id="social-pane-chat" class="hidden vr-card rounded-3xl border p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <h3 class="text-sm font-extrabold">Conversas</h3>
+            <button type="button" data-social-sub="home" class="vr-muted text-xs font-bold cursor-pointer">← Início</button>
+          </div>
+          <div id="social-chat-messages" class="h-60 overflow-y-auto rounded-2xl bg-black/35 border border-white/10 p-3 space-y-2 text-xs">
+            <p class="vr-muted text-center py-8">Nenhuma mensagem ainda. Inicie uma conversa abaixo.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="social-chat-input" type="text" placeholder="Escrever mensagem..." class="flex-1 h-10 px-3 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none" />
+            <button id="btn-social-chat-send" type="button" class="px-4 rounded-xl bg-gradient-to-r from-amber-400 via-pink-500 to-violet-600 text-white font-bold text-xs cursor-pointer">Enviar</button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW: SEARCH -->
+        <div id="social-pane-search" class="hidden vr-card rounded-3xl border p-4 space-y-4">
+          <div class="flex items-center gap-2">
+            <input id="social-search-input" type="text" placeholder="Buscar por ID ou nick..." class="flex-1 h-10 px-3.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none" />
+            <button id="btn-social-search-clear" type="button" class="vr-subcard px-3 h-10 rounded-xl border text-xs font-bold cursor-pointer">Limpar</button>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="vr-muted text-[11px] font-bold uppercase tracking-wider">Histórico de últimas buscas</p>
+            <div id="social-search-history" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="vr-muted text-[11px] font-bold uppercase tracking-wider">Tipos de Reels</p>
+            <div id="social-reel-types" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <button type="button" data-reel-type="Achados" class="vr-subcard p-2.5 rounded-xl border text-left font-semibold cursor-pointer">⚡ Achados</button>
+              <button type="button" data-reel-type="Setup" class="vr-subcard p-2.5 rounded-xl border text-left font-semibold cursor-pointer">🖥️ Setup</button>
+              <button type="button" data-reel-type="Reviews" class="vr-subcard p-2.5 rounded-xl border text-left font-semibold cursor-pointer">🎧 Reviews</button>
+              <button type="button" data-reel-type="Bastidores" class="vr-subcard p-2.5 rounded-xl border text-left font-semibold cursor-pointer">🎬 Bastidores</button>
+              <button type="button" data-reel-type="Dicas" class="vr-subcard p-2.5 rounded-xl border text-left font-semibold cursor-pointer">💡 Dicas</button>
+              <button type="button" data-reel-type="Comunidade" class="vr-subcard p-2.5 rounded-xl border text-left font-semibold cursor-pointer">✦ Comunidade</button>
+            </div>
+          </div>
+
+          <div id="social-search-results" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- SUB-VIEW: SOCIAL PROFILE -->
+        <div id="social-pane-profile" class="hidden space-y-4">
+          <div class="vr-card rounded-3xl border p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 id="ig-prof-nick" class="text-base font-black">visitante</h3>
+                <p id="ig-prof-id-label" class="vr-muted text-[11px] font-semibold">ID 892</p>
+              </div>
+              <button id="btn-ig-open-create-modal" type="button" class="vr-subcard w-9 h-9 rounded-xl border text-lg font-bold cursor-pointer">+</button>
+            </div>
+
+            <div class="flex items-center gap-5">
+              <button id="btn-ig-avatar-upload" type="button" class="social-avatar-gradient-ring w-20 h-20 shrink-0 cursor-pointer" title="Alterar foto de perfil">
+                <span id="ig-prof-avatar-inner" class="w-full h-full rounded-full bg-[#121517] flex items-center justify-center text-2xl font-black text-white overflow-hidden">V</span>
+              </button>
+
+              <div class="flex-1 grid grid-cols-3 text-center gap-1">
+                <div>
+                  <p id="ig-stat-posts" class="text-base font-black">0</p>
+                  <p class="vr-muted text-[11px]">posts</p>
+                </div>
+                <div>
+                  <p id="ig-stat-followers" class="text-base font-black">0</p>
+                  <p class="vr-muted text-[11px]">seguidores</p>
+                </div>
+                <div>
+                  <p id="ig-stat-following" class="text-base font-black">0</p>
+                  <p class="vr-muted text-[11px]">seguindo</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <p id="ig-prof-name" class="text-sm font-bold">Visitante</p>
+              <p id="ig-prof-bio" class="vr-muted text-xs whitespace-pre-line">Adicione uma bio no botão Editar perfil.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-ig-toggle-edit" type="button" class="vr-subcard py-2 rounded-xl border text-xs font-bold cursor-pointer">Editar perfil</button>
+              <button id="btn-ig-share-profile" type="button" class="vr-subcard py-2 rounded-xl border text-xs font-bold cursor-pointer">Compartilhar perfil</button>
+            </div>
+
+            <div id="ig-edit-form" class="hidden p-3.5 rounded-2xl bg-black/35 border border-white/10 space-y-2.5">
+              <input id="ig-edit-name-input" type="text" placeholder="Seu nome" class="w-full h-9 px-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white" />
+              <textarea id="ig-edit-bio-input" rows="2" placeholder="Escreva sua bio..." class="w-full p-2.5 rounded-xl bg-black/50 border border-white/15 text-xs text-white"></textarea>
+              <button id="btn-ig-save-edit" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-pink-500 to-violet-600 text-white font-bold text-xs cursor-pointer">Salvar</button>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center gap-3 overflow-x-auto pb-1">
+                <button id="btn-ig-add-highlight" type="button" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+                  <span class="w-14 h-14 rounded-full border border-dashed border-white/35 bg-black/25 flex items-center justify-center text-xl">+</span>
+                  <span class="vr-muted text-[11px]">Novo</span>
+                </button>
+                <div id="ig-highlights-row" class="flex items-center gap-3"></div>
+              </div>
+            </div>
+
+            <div id="ig-profile-posts-grid" class="grid grid-cols-3 gap-1.5 pt-2 border-t border-white/10"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MARKETPLACE ==================== -->
+    <section id="view-marketplace" class="hidden max-w-6xl mx-auto px-3 sm:px-5 pt-2 space-y-6">
+      <div class="rounded-3xl bg-[#121517] border border-white/10 p-5 sm:p-8 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676] text-xs font-bold mb-4">
+          <span>v0.9.0-beta</span>
+          <span class="text-gray-400">•</span>
+          <span class="text-gray-200">Envio e Compra Direto no Mercado Livre</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight max-w-2xl">
+          Ofertas de <span class="text-[#00e676]">custo-benefício</span> para acelerar o seu dia a dia.
+        </h1>
+        <p class="text-sm text-gray-400 mt-3 max-w-xl leading-relaxed">
+          Curadoria selecionada com cálculo de frete no site e checkout seguro diretamente no <strong class="text-gray-200">Mercado Livre</strong>.
+        </p>
+        <div class="flex flex-wrap gap-2.5 mt-5">
+          <a href="#marketplace-catalog" class="px-4 py-2.5 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-sm hover:bg-[#00c865] transition">Ver Ofertas</a>
+          <button type="button" data-nav="social" class="px-4 py-2.5 rounded-xl bg-amber-500 text-[#0b0d0e] font-bold text-sm hover:bg-amber-400 transition cursor-pointer">✦ Virtus Social</button>
+          <button type="button" data-nav="plans" class="px-4 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-gray-100 font-semibold text-sm hover:border-[#00e676]/50 transition cursor-pointer">Planos & Selos</button>
+          <button id="btn-hero-ai" type="button" class="px-4 py-2.5 rounded-xl bg-[#181c1f] border border-[#00e676]/30 text-[#00e676] font-semibold text-sm hover:bg-[#00e676]/10 transition cursor-pointer">🤖 Falar com a IA</button>
+        </div>
+      </div>
+
+      <div id="news-container" class="space-y-3"></div>
+
+      <div id="marketplace-catalog" class="space-y-4">
+        <div class="flex flex-col gap-3">
+          <div class="relative flex items-center w-full rounded-2xl bg-[#121517] border border-white/15 focus-within:border-[#00e676] focus-within:ring-2 focus-within:ring-[#00e676]/25 transition shadow-lg">
+            <span class="pl-4 pr-2 text-[#00e676] shrink-0 flex items-center pointer-events-none" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="O que você está procurando hoje? (ex: fone, relógio, celular...)"
+              class="flex-1 h-[52px] bg-transparent pr-2 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none min-w-0"
+            />
+            <button
+              id="btn-search-submit"
+              type="button"
+              class="mr-1.5 h-10 px-4 sm:px-5 shrink-0 rounded-xl bg-[#00e676] text-[#0b0d0e] font-extrabold text-xs sm:text-sm hover:bg-[#00c865] transition cursor-pointer"
+            >
+              Buscar
+            </button>
+          </div>
+
+          <div id="category-pills" class="flex gap-2 overflow-x-auto pb-1 max-w-full">
+            <button type="button" data-cat="Todos" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs cursor-pointer">Todos</button>
+            <button type="button" data-cat="Eletrônicos" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Eletrônicos</button>
+            <button type="button" data-cat="Celulares" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Celulares</button>
+            <button type="button" data-cat="Moda" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Moda</button>
+            <button type="button" data-cat="Casa & Decoração" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Casa & Decoração</button>
+            <button type="button" data-cat="Beleza" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Beleza</button>
+            <button type="button" data-cat="Games" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Games</button>
+            <button type="button" data-cat="Esportes" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Esportes</button>
+            <button type="button" data-cat="Ofertas" class="cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer">Ofertas</button>
+          </div>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PLANOS & SELOS ==================== -->
+    <section id="view-plans" class="hidden max-w-6xl mx-auto px-3 sm:px-5 pt-2 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Planos & Selos Oficiais</h2>
+          <p class="text-xs sm:text-sm text-gray-400">Escolha seu nível na comunidade VIRTUS SHOP.</p>
+        </div>
+        <button type="button" data-nav="marketplace" class="px-3.5 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 hover:border-[#00e676]/50 cursor-pointer">← Voltar</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-3xl bg-[#121517] border border-blue-500/40 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div id="plan-svg-1" class="w-12 h-12"></div>
+              <span class="px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-300 text-[11px] font-bold">NÍVEL 1</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Comprador</h3>
+            <p class="text-2xl font-black text-blue-400">R$ 0,00 <span class="text-xs font-medium text-gray-400">/ grátis</span></p>
+            <ul class="text-xs text-gray-300 space-y-2">
+              <li>✓ Conquistado automaticamente ao fazer login</li>
+              <li>✓ Selo normal azul com check branco</li>
+              <li>✓ Salvar favoritos e carrinho no navegador</li>
+              <li>✓ Acesso às ofertas e cálculo de frete</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="1" class="btn-pick-plan w-full py-2.5 rounded-xl bg-blue-500 text-white font-bold text-sm hover:bg-blue-400 transition cursor-pointer">Ativar Grátis</button>
+        </div>
+
+        <div class="rounded-3xl bg-[#121517] border border-fuchsia-500/50 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div id="plan-svg-2" class="w-12 h-12"></div>
+              <span class="px-2.5 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-500/40 text-fuchsia-300 text-[11px] font-bold">NÍVEL 2</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Comunidade Reels</h3>
+            <p class="text-2xl font-black text-fuchsia-400">R$ 1,99 <span class="text-xs font-medium text-gray-400">/ mês</span></p>
+            <ul class="text-xs text-gray-300 space-y-2">
+              <li>✓ Publicar Reels no Virtus Social</li>
+              <li>✓ Selo de Social com anel degradê e play</li>
+              <li>✓ Comentar, curtir e fazer amizades</li>
+              <li>✓ Opção de deixar selo no canto da foto</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="2" class="btn-pick-plan w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-sm hover:opacity-90 transition cursor-pointer">Assinar R$ 1,99</button>
+        </div>
+
+        <div class="rounded-3xl bg-[#121517] border border-emerald-400/60 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div id="plan-svg-3" class="w-12 h-12"></div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold">NÍVEL 3 PRO</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">Lançador & Vendedor PRO</h3>
+            <p class="text-2xl font-black text-[#00e676]">R$ 29,90 <span class="text-xs font-medium text-gray-400">/ mês</span></p>
+            <ul class="text-xs text-gray-300 space-y-2">
+              <li>✓ Tudo dos Níveis 1 e 2 liberado</li>
+              <li>✓ Selo Fênix de Esmeralda exclusivo</li>
+              <li>✓ Anunciar produtos e links no Marketplace</li>
+              <li>✓ Prioridade nos Reels e selo no canto</li>
+            </ul>
+          </div>
+          <button type="button" data-plan="3" class="btn-pick-plan w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00e676] to-emerald-400 text-[#0b0d0e] font-extrabold text-sm hover:opacity-90 transition cursor-pointer">Assinar R$ 29,90</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MEU PERFIL ==================== -->
+    <section id="view-profile" class="hidden max-w-6xl mx-auto px-3 sm:px-5 pt-2 space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-black text-white">Meu Perfil</h2>
+        <button type="button" data-nav="marketplace" class="px-3.5 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">← Voltar</button>
+      </div>
+
+      <div id="profile-card-shell" class="rounded-3xl bg-[#121517] border border-white/10 p-6 flex flex-col items-center text-center space-y-3">
+        <div id="profile-avatar-ring" class="w-24 h-24 rounded-full p-[3px] bg-[#00e676]/60 relative cursor-pointer">
+          <div id="profile-avatar-trigger" class="w-full h-full rounded-full bg-[#0b0d0e] flex items-center justify-center font-black text-3xl text-[#00e676] overflow-hidden">V</div>
+          <span id="profile-flag-badge" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#121517] border border-white/20 flex items-center justify-center text-base">🇧🇷</span>
+        </div>
+
+        <button id="btn-profile-change-photo" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#181c1f] border border-white/15 text-xs font-semibold text-gray-100 hover:border-[#00e676]/60 transition cursor-pointer">
+          📷 Alterar foto
+        </button>
+
+        <div>
+          <h3 id="profile-display-name" class="text-xl font-extrabold text-white">Visitante</h3>
+          <p id="profile-display-country" class="text-xs text-gray-400">🇧🇷 Brasil</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span id="profile-display-id" class="px-3 py-1 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676] text-xs font-extrabold">ID ---</span>
+          <span id="profile-adm-badge-slot" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/70 text-amber-200 text-xs font-extrabold"></span>
+        </div>
+
+        <p id="profile-display-bio" class="text-sm text-gray-400 italic max-w-md">Nenhuma bio adicionada ainda.</p>
+      </div>
+
+      <div class="rounded-3xl bg-[#121517] border border-white/10 p-5 space-y-4">
+        <h4 class="font-bold text-sm text-white">Editar Informações</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Nome / Nick</label>
+            <input id="edit-prof-name" type="text" class="w-full h-10 px-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white focus:outline-none focus:border-[#00e676]" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Bandeira / País</label>
+            <select id="edit-prof-flag" class="w-full h-10 px-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white focus:outline-none focus:border-[#00e676]">
+              <option value="🇧🇷|Brasil">🇧🇷 Brasil</option>
+              <option value="🇵🇹|Portugal">🇵🇹 Portugal</option>
+              <option value="🇺🇸|Estados Unidos">🇺🇸 Estados Unidos</option>
+              <option value="🇦🇷|Argentina">🇦🇷 Argentina</option>
+              <option value="🇯🇵|Japão">🇯🇵 Japão</option>
+              <option value="🌍|Global">🌍 Global</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-gray-400 mb-1">Bio</label>
+          <textarea id="edit-prof-bio" rows="2" placeholder="Escreva algo sobre você..." class="w-full p-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white focus:outline-none focus:border-[#00e676]"></textarea>
+        </div>
+        <button id="btn-save-profile" type="button" class="px-5 py-2.5 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-sm hover:bg-[#00c865] transition cursor-pointer">Salvar Perfil</button>
+      </div>
+
+      <div class="rounded-3xl bg-[#121517] border border-white/10 p-5 space-y-3">
+        <h4 class="font-bold text-sm text-white">🏆 Conquistas & Planos Comprados</h4>
+        <div id="profile-badges-list" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: PAINEL ADM (VIRTUS • ID ∞) ==================== -->
+    <section id="view-admin" class="hidden max-w-6xl mx-auto px-3 sm:px-5 pt-2 space-y-5">
+      <div class="rounded-3xl golden-profile-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676] text-[11px] font-bold">+ PAINEL v0.9.0-beta</span>
+            <span class="px-3 py-1 rounded-full golden-id-pill text-[11px] font-black">ID ∞</span>
+            <span class="text-xs font-semibold text-amber-200">Nick: Virtus • ID ∞</span>
+          </div>
+          <button type="button" data-nav="marketplace" class="px-3.5 py-2 rounded-xl bg-[#0b0d0e]/70 border border-white/15 text-xs font-semibold text-white cursor-pointer">← Voltar ao Marketplace</button>
+        </div>
+
+        <div class="rounded-2xl bg-[#0b0d0e]/80 border border-amber-400/40 p-4 space-y-3">
+          <div>
+            <p class="text-sm font-extrabold text-amber-300">🛡️ Ponto de Restauração Local (Versão Perfeita)</p>
+            <p id="snapshot-status-text" class="text-[11px] text-gray-400 mt-1">Verificando estado local...</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-save-snapshot" type="button" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-bold text-xs hover:bg-amber-500/30 transition cursor-pointer">💾 Salvar Versão Perfeita</button>
+            <button id="btn-restore-snapshot" type="button" class="px-4 py-2 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs hover:bg-[#00c865] transition cursor-pointer">↺ Restaurar Versão Perfeita</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-admin-tab="visao-geral" class="admin-tab-btn active px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">◈ Visão Geral</button>
+        <button type="button" data-admin-tab="cliques" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">↗ Cliques vs. Compras</button>
+        <button type="button" data-admin-tab="atividade" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">⚡ Atividade ao Vivo</button>
+        <button type="button" data-admin-tab="vitrine" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">⊞ Vitrine ADM</button>
+        <button type="button" data-admin-tab="banners" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">✦ Banners & Foto</button>
+        <button type="button" data-admin-tab="avisos" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">📣 Avisos & Novidades</button>
+        <button type="button" data-admin-tab="redes" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">🌐 Redes & Contato</button>
+        <button type="button" data-admin-tab="roteiro" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">🎬 Roteiro & Vídeo IA</button>
+        <button type="button" data-admin-tab="compra-auto" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-gray-200 cursor-pointer">⚡ Compra Auto</button>
+        <button type="button" data-admin-tab="perfil-adm" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-amber-300 cursor-pointer">👑 Perfil ADM</button>
+        <button type="button" data-admin-tab="cargos" class="admin-tab-btn px-3 py-2 rounded-xl bg-[#121517] border border-white/10 text-xs font-semibold text-[#00e676] cursor-pointer">✓ Cargos</button>
+      </div>
+
+      <div class="rounded-3xl bg-[#121517] border border-white/10 p-5">
+        <div data-admin-pane="visao-geral" class="space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-[#0b0d0e] border border-white/10">
+              <p class="text-[11px] text-gray-400">Entradas no Site</p>
+              <p id="stat-entries" class="text-2xl font-black text-white mt-1">1</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#0b0d0e] border border-white/10">
+              <p class="text-[11px] text-gray-400">Cliques de Compra</p>
+              <p id="stat-buy-clicks" class="text-2xl font-black text-[#00e676] mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#0b0d0e] border border-white/10">
+              <p class="text-[11px] text-gray-400">Produtos na Vitrine</p>
+              <p id="stat-products" class="text-2xl font-black text-amber-300 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#0b0d0e] border border-white/10">
+              <p class="text-[11px] text-gray-400">Posts / Stories</p>
+              <p id="stat-social" class="text-2xl font-black text-fuchsia-400 mt-1">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-admin-pane="cliques" class="hidden space-y-2 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Cliques no Site vs. Cliques de Compra</h4>
+          <p class="text-xs text-gray-400">Dados salvos localmente no navegador via <code class="text-[#00e676]">virtus_metrics_v1</code>.</p>
+        </div>
+
+        <div data-admin-pane="atividade" class="hidden space-y-2">
+          <h4 class="font-bold text-white text-sm">Tabela de Atividade ao Vivo</h4>
+          <div id="admin-activity-log" class="space-y-1.5 max-h-60 overflow-y-auto text-xs text-gray-300"></div>
+        </div>
+
+        <div data-admin-pane="vitrine" class="hidden space-y-3 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Vitrine ADM & Catálogo</h4>
+          <p class="text-xs text-gray-400">Todos os produtos estão ativos e sincronizados localmente com o Marketplace.</p>
+        </div>
+
+        <div data-admin-pane="banners" class="hidden space-y-3 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Galeria de Banners & Foto</h4>
+          <p class="text-xs text-gray-400">Use o botão abaixo para alterar sua foto de perfil ADM em todo o site.</p>
+          <button id="btn-admin-change-photo" type="button" class="px-4 py-2 rounded-xl bg-amber-400 text-[#0b0d0e] font-bold text-xs cursor-pointer">📷 Alterar foto ADM</button>
+        </div>
+
+        <div data-admin-pane="avisos" class="hidden space-y-3">
+          <h4 class="font-bold text-white text-sm">Publicar Aviso ou Notícia Dourada</h4>
+          <input id="admin-news-title" type="text" placeholder="Título do aviso..." class="w-full h-10 px-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white" />
+          <textarea id="admin-news-body" rows="2" placeholder="Mensagem do aviso..." class="w-full p-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white"></textarea>
+          <label class="flex items-center gap-2 text-xs text-amber-300 font-semibold cursor-pointer">
+            <input id="admin-news-golden" type="checkbox" class="rounded" />
+            <span>★ Marcar como Notícia Dourada (Super Importante)</span>
+          </label>
+          <button id="btn-admin-add-news" type="button" class="px-4 py-2 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs cursor-pointer">Publicar Aviso</button>
+        </div>
+
+        <div data-admin-pane="redes" class="hidden space-y-3 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Redes Sociais & Contato</h4>
+          <p class="text-xs text-gray-400">Links exibidos na aba esquerda (☰) e no rodapé abaixo do marquee de pagamentos.</p>
+        </div>
+
+        <div data-admin-pane="roteiro" class="hidden space-y-2 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Roteiro & Vídeo IA</h4>
+          <p class="text-xs text-gray-400">Área pronta para geração de roteiros curtos para Reels.</p>
+        </div>
+
+        <div data-admin-pane="compra-auto" class="hidden space-y-2 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Compra Auto (Mercado Livre)</h4>
+          <p class="text-xs text-gray-400">Todos os produtos redirecionam para o checkout direto do Mercado Livre com rastreio local.</p>
+        </div>
+
+        <div data-admin-pane="perfil-adm" class="hidden space-y-3">
+          <div class="rounded-2xl golden-profile-card p-4 flex items-center gap-4">
+            <div id="admin-avatar-trigger" class="w-16 h-16 shrink-0 rounded-full golden-avatar-ring p-[2px] cursor-pointer overflow-hidden">
+              <div id="admin-avatar-inner" class="w-full h-full rounded-full bg-[#0b0d0e] flex items-center justify-center font-black text-xl text-amber-300 overflow-hidden">V</div>
+            </div>
+            <div>
+              <p class="font-extrabold text-amber-200 flex items-center gap-2">Virtus <span id="admin-pane-gold-badge"></span></p>
+              <p class="text-xs text-amber-300/90 font-semibold">ID ∞ • Moderador & Fundador</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-admin-pane="cargos" class="hidden space-y-2 text-sm text-gray-300">
+          <h4 class="font-bold text-white">Cargos & Selos</h4>
+          <p class="text-xs text-gray-400">Nível 1 Grátis (Selo Normal) • Nível 2 R$ 1,99/mês (Selo de Social) • Nível 3 R$ 29,90/mês (Fênix de Esmeralda) • ADM Dourado (Coroa em Neon Dourado • Virtus • ID ∞).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed 5-Icon Bottom Bar for Virtus Social -->
+  <nav id="social-bottom-bar" class="vr-bar-colorful fixed bottom-0 inset-x-0 z-40 h-14 backdrop-blur-md border-t transition-colors">
+    <div class="max-w-xl mx-auto h-full px-5 flex items-center justify-between">
+      <button type="button" data-social-sub="home" aria-label="Início" class="social-bar-btn flex items-center justify-center cursor-pointer">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+      </button>
+
+      <button type="button" data-social-sub="reels" aria-label="Reels" class="social-bar-btn flex items-center justify-center cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+      </button>
+
+      <button type="button" data-social-sub="chat" aria-label="Conversa" class="social-bar-btn flex items-center justify-center cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+
+      <button type="button" data-social-sub="search" aria-label="Buscar" class="social-bar-btn flex items-center justify-center cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+      </button>
+
+      <button type="button" data-social-sub="profile" aria-label="Perfil" class="social-bar-btn flex items-center justify-center cursor-pointer">
+        <span class="social-avatar-gradient-ring">
+          <span id="social-bar-avatar-orb" class="w-7 h-7 rounded-full bg-[#121517] text-xs font-black text-white flex items-center justify-center overflow-hidden">V</span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Footer (Hidden in full-screen Virtus Social mode) -->
+  <footer id="site-footer" class="hidden mt-12 border-t border-white/10 bg-[#0b0d0e] py-8 px-4 space-y-6">
+    <div class="max-w-6xl mx-auto text-center space-y-3 overflow-hidden">
+      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">Formas de Pagamento Aceitas</p>
+      <div class="overflow-hidden w-full">
+        <div id="payment-marquee-track" class="marquee-track flex items-center gap-4"></div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto flex flex-col items-center gap-3 pt-4 border-t border-white/5">
+      <div id="footer-social-icons" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+      <p class="text-[11px] text-gray-500">© 2026 VIRTUS SHOP v0.9.0-beta • 100% Local / Offline Mode</p>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant Button -->
+  <button id="btn-floating-ai" type="button" class="fixed bottom-16 right-4 z-30 h-11 px-4 rounded-full bg-[#00e676] text-[#0b0d0e] font-extrabold text-xs shadow-lg shadow-[#00e676]/25 flex items-center gap-1.5 hover:scale-105 transition cursor-pointer">
+    <span>🤖</span><span class="hidden sm:inline">Assistente</span><span>IA</span>
+  </button>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Auth Modal -->
+  <div id="modal-auth" class="overlay-hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#121517] border border-white/15 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Entrar na VIRTUS SHOP</h3>
+        <button id="btn-close-auth" type="button" class="w-8 h-8 rounded-lg bg-[#181c1f] text-gray-300 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <button id="btn-login-client" type="button" class="w-full py-3 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-sm cursor-pointer">Entrar como Cliente (Nível 1 Grátis)</button>
+        <button id="btn-login-adm" type="button" class="w-full py-3 rounded-xl golden-id-pill font-extrabold text-sm cursor-pointer">👑 Entrar como ADM (Virtus • ID ∞)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="modal-product" class="overlay-hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#121517] border border-white/15 p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <h3 id="prod-modal-title" class="text-base font-extrabold text-white">Produto</h3>
+        <button id="btn-close-product" type="button" class="w-8 h-8 shrink-0 rounded-lg bg-[#181c1f] text-gray-300 cursor-pointer">✕</button>
+      </div>
+      <p id="prod-modal-price" class="text-2xl font-black text-[#00e676]">R$ 0,00</p>
+      <div class="flex gap-2">
+        <input id="freight-cep-input" type="text" placeholder="Digite seu CEP..." maxlength="9" class="flex-1 h-10 px-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white" />
+        <button id="btn-calc-freight" type="button" class="px-4 rounded-xl bg-[#181c1f] border border-white/10 text-xs font-bold text-white cursor-pointer">Frete</button>
+      </div>
+      <p id="freight-result" class="text-xs text-gray-400"></p>
+      <div class="flex gap-2">
+        <button id="btn-prod-add-cart" type="button" class="flex-1 py-2.5 rounded-xl bg-[#181c1f] border border-white/15 text-sm font-bold text-white cursor-pointer">+ Carrinho</button>
+        <button id="btn-prod-buy-ml" type="button" class="flex-1 py-2.5 rounded-xl bg-[#00e676] text-[#0b0d0e] text-sm font-extrabold cursor-pointer">Comprar no ML</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="modal-cart" class="overlay-hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#121517] border border-white/15 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">🛒 Meu Carrinho</h3>
+        <button id="btn-close-cart" type="button" class="w-8 h-8 rounded-lg bg-[#181c1f] text-gray-300 cursor-pointer">✕</button>
+      </div>
+      <div id="cart-items-list" class="space-y-2 max-h-60 overflow-y-auto text-sm text-gray-300"></div>
+      <button id="btn-clear-cart" type="button" class="w-full py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs font-bold cursor-pointer">Limpar Carrinho</button>
+    </div>
+  </div>
+
+  <!-- AI Assistant Modal -->
+  <div id="modal-ai" class="overlay-hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#121517] border border-white/15 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#00e676]">🤖 Assistente IA • VIRTUS SHOP</h3>
+        <button id="btn-close-ai" type="button" class="w-8 h-8 rounded-lg bg-[#181c1f] text-gray-300 cursor-pointer">✕</button>
+      </div>
+      <div id="ai-chat-box" class="h-56 overflow-y-auto rounded-2xl bg-[#0b0d0e] border border-white/10 p-3 space-y-2 text-xs text-gray-200">
+        <p><strong class="text-[#00e676]">IA:</strong> Olá! Pergunte sobre frete, planos, Virtus Social ou qualquer produto.</p>
+      </div>
+      <div class="flex gap-2">
+        <input id="ai-chat-input" type="text" placeholder="Digite sua pergunta..." class="flex-1 h-10 px-3 rounded-xl bg-[#0b0d0e] border border-white/10 text-sm text-white focus:outline-none focus:border-[#00e676]" />
+        <button id="btn-ai-send" type="button" class="px-4 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs cursor-pointer">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Permission Modal for Stories -->
+  <div id="modal-gallery-perm" class="overlay-hidden fixed inset-0 z-[55] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#121517] border border-white/15 p-5 space-y-4">
+      <div class="space-y-1.5">
+        <h3 class="text-base font-extrabold text-white">Acessar sua galeria</h3>
+        <p class="text-xs text-gray-300 leading-relaxed">Permita que o Virtus Social acesse a galeria do seu aparelho para selecionar qualquer foto ou vídeo e publicar no seu Story.</p>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-deny-gallery-perm" type="button" class="flex-1 py-2.5 rounded-xl bg-[#181c1f] border border-white/10 text-xs font-bold text-gray-300 cursor-pointer">Agora não</button>
+        <button id="btn-allow-gallery-perm" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-pink-500 to-violet-600 text-white font-extrabold text-xs cursor-pointer">Permitir galeria</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Story Viewer -->
+  <div id="modal-story-viewer" class="overlay-hidden fixed inset-0 z-[56] bg-black/95 backdrop-blur-md flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="story-viewer-avatar" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-black text-sm shrink-0">V</span>
+        <div class="min-w-0">
+          <p id="story-viewer-author" class="text-xs font-extrabold truncate">Seu story</p>
+          <p id="story-viewer-title" class="text-[11px] text-gray-300 truncate"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-story-viewer-add" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-bold cursor-pointer">+ Adicionar</button>
+        <button id="btn-close-story-viewer" type="button" class="w-9 h-9 rounded-full bg-white/15 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+    </div>
+
+    <div id="story-viewer-stage" class="my-auto max-h-[72vh] w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-[#121517] border border-white/15 flex items-center justify-center"></div>
+
+    <p id="story-viewer-caption" class="text-center text-xs text-gray-200 max-w-md mx-auto"></p>
+  </div>
+
+  <!-- Instagram-style Composer ("Novo post") with Right Vertical Editing Toolbar -->
+  <div id="modal-ig-composer" class="overlay-hidden fixed inset-0 z-[58] bg-[#050507] text-white flex-col justify-between overflow-hidden">
+    <div id="igc-step-1" class="flex-1 flex flex-col min-h-0 relative">
+      <div class="h-12 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+        <button id="btn-igc-close" type="button" aria-label="Fechar" class="w-9 h-9 rounded-full flex items-center justify-center text-xl text-white cursor-pointer">✕</button>
+        <h3 id="igc-header-title" class="text-base font-extrabold text-white">Novo post</h3>
+        <button id="btn-igc-next" type="button" class="text-sm font-extrabold text-[#3897f0] cursor-pointer">Avançar</button>
+      </div>
+
+      <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center overflow-hidden">
+        <div id="igc-preview-box" class="relative w-full h-full max-w-md mx-auto flex items-center justify-center bg-[#0c0e11] overflow-hidden igc-filter-normal">
+          <div id="igc-preview-media" class="w-full h-full flex items-center justify-center text-center p-4">
+            <div class="space-y-1.5">
+              <p class="text-sm font-bold text-gray-200">Nenhuma mídia selecionada</p>
+              <p class="text-xs text-gray-400">Toque em <strong>Recentes ⌄</strong> ou no ícone da <strong>Câmera</strong> abaixo para escolher fotos ou vídeos.</p>
+            </div>
+          </div>
+
+          <canvas id="igc-draw-canvas" class="hidden absolute inset-0 w-full h-full z-[3] touch-none"></canvas>
+
+          <div id="igc-overlay-text" class="hidden pointer-events-none absolute top-14 inset-x-4 z-[4] text-center">
+            <span id="igc-overlay-text-val" class="inline-block px-3.5 py-1.5 rounded-xl bg-black/65 text-white font-extrabold text-base shadow-lg"></span>
+          </div>
+          <div id="igc-overlay-sticker" class="hidden pointer-events-none absolute top-28 left-5 z-[4] text-4xl drop-shadow-lg"></div>
+          <div id="igc-overlay-music" class="hidden pointer-events-none absolute bottom-20 left-4 z-[4] px-3 py-1 rounded-full bg-black/75 border border-white/20 text-[11px] font-bold text-pink-300"></div>
+          <div id="igc-overlay-ai" class="hidden pointer-events-none absolute top-4 left-4 z-[4] px-2.5 py-0.5 rounded-full bg-black/70 border border-white/25 text-[10px] font-extrabold text-cyan-300">✦ Rotulado como IA</div>
+          <div id="igc-overlay-mention" class="hidden pointer-events-none absolute bottom-28 left-4 z-[4] px-2.5 py-0.5 rounded-lg bg-black/70 text-xs font-extrabold text-amber-300"></div>
+
+          <button id="btn-igc-fit-toggle" type="button" aria-label="Alternar enquadramento" class="w-9 h-9 rounded-full bg-black/65 border border-white/20 text-white text-sm flex items-center justify-center z-[5] cursor-pointer" style="position:absolute;left:12px;bottom:12px">⤢</button>
+        </div>
+
+        <div id="igc-right-toolbar" class="flex flex-col items-end gap-2.5 z-[8] max-h-[76%] overflow-y-auto pr-1" style="position:absolute;right:10px;top:50%;transform:translateY(-50%)">
+          <button type="button" data-igc-tool="text" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Texto</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-sm font-black">Aa</span>
+          </button>
+          <button type="button" data-igc-tool="sticker" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Figurinhas</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base">☺</span>
+          </button>
+          <button type="button" data-igc-tool="music" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Músicas</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base">♪</span>
+          </button>
+          <button type="button" data-igc-tool="restyle" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Reestilizar</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base">🪄</span>
+          </button>
+          <button type="button" data-igc-tool="ailabel" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Rotular como IA</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-xs font-black">AI</span>
+          </button>
+          <button type="button" data-igc-tool="effects" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Efeitos</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base">✦</span>
+          </button>
+          <button type="button" data-igc-tool="mention" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Mencionar</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-sm font-black">@</span>
+          </button>
+          <button type="button" data-igc-tool="draw" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Desenhar</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base">✎</span>
+          </button>
+          <button type="button" data-igc-tool="save" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Salvar</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base">↓</span>
+          </button>
+          <button type="button" data-igc-tool="more" class="flex items-center gap-2 cursor-pointer">
+            <span class="igc-tool-label text-xs font-bold text-white">Mais</span>
+            <span class="w-10 h-10 rounded-full bg-black/65 border border-white/20 flex items-center justify-center text-base font-bold">•••</span>
+          </button>
+          <button id="btn-igc-collapse-tools" type="button" aria-label="Recolher ou expandir ferramentas" class="w-9 h-9 rounded-full bg-black/75 border border-white/25 flex items-center justify-center text-xs font-black transition-transform cursor-pointer">^</button>
+        </div>
+
+        <div id="igc-tool-drawer" class="hidden absolute bottom-3 left-3 right-16 z-[9] rounded-2xl bg-[#121517]/95 border border-white/20 p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span id="igc-tool-drawer-title" class="font-extrabold text-white">Ferramenta</span>
+            <button id="btn-igc-close-tool-drawer" type="button" class="text-gray-400 font-bold cursor-pointer">✕</button>
+          </div>
+          <div id="igc-tool-drawer-body" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="bg-[#0b0d0e] border-t border-white/10 pt-2.5 pb-2 px-3 space-y-2.5 shrink-0">
+        <div class="flex items-center justify-between">
+          <button id="btn-igc-recent-picker" type="button" class="text-sm font-extrabold text-white flex items-center gap-1 cursor-pointer">
+            <span>Recentes</span><span>⌄</span>
+          </button>
+          <button id="btn-igc-multiselect" type="button" class="px-3 py-1 rounded-full bg-[#181c1f] border border-white/15 text-xs font-bold text-gray-200 cursor-pointer">
+            Selecionar
+          </button>
+        </div>
+
+        <div id="igc-media-grid" class="grid grid-cols-4 gap-1 max-h-36 overflow-y-auto"></div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input id="igc-quick-caption" type="text" placeholder="Adicione uma legenda..." class="flex-1 h-9 px-3 rounded-full bg-[#181c1f] border border-white/15 text-xs text-white placeholder-gray-400 focus:outline-none" />
+          <button id="btn-igc-send-story" type="button" class="px-3 h-9 rounded-full bg-[#181c1f] border border-white/15 text-[11px] font-bold text-white whitespace-nowrap cursor-pointer">Seu story</button>
+          <button id="btn-igc-send-close-friends" type="button" class="px-3 h-9 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[11px] font-extrabold text-emerald-300 whitespace-nowrap cursor-pointer">Amigos Próximos</button>
+          <button id="btn-igc-quick-next" type="button" aria-label="Avançar" class="w-9 h-9 rounded-full bg-[#3897f0] text-white font-black text-base flex items-center justify-center shrink-0 cursor-pointer">›</button>
+        </div>
+
+        <div class="flex items-center justify-around pt-1 border-t border-white/10 text-[11px] font-extrabold">
+          <button type="button" data-igc-mode="POST" class="igc-mode-tab py-1 px-2 text-white border-b-2 border-white cursor-pointer">POST</button>
+          <button type="button" data-igc-mode="STORY" class="igc-mode-tab py-1 px-2 text-gray-400 cursor-pointer">STORY</button>
+          <button type="button" data-igc-mode="INSTANTS" class="igc-mode-tab py-1 px-2 text-gray-400 cursor-pointer">INSTANTS</button>
+          <button type="button" data-igc-mode="REELS" class="igc-mode-tab py-1 px-2 text-gray-400 cursor-pointer">REELS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="igc-step-2" class="hidden flex-1 overflow-y-auto p-4 space-y-5">
+      <div class="h-12 flex items-center justify-between border-b border-white/10">
+        <button id="btn-igc-back-step1" type="button" class="text-sm font-bold text-gray-300 cursor-pointer">← Voltar</button>
+        <h3 class="text-base font-extrabold text-white">Finalizar publicação</h3>
+        <span class="w-12"></span>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <div id="igc-step2-thumb" class="w-20 h-20 shrink-0 rounded-xl bg-[#121517] border border-white/15 overflow-hidden flex items-center justify-center text-xs text-gray-400">Sem mídia</div>
+        <textarea id="igc-caption-input" rows="4" placeholder="Escreva uma legenda..." class="flex-1 p-3 rounded-2xl bg-[#121517] border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#3897f0]"></textarea>
+      </div>
+
+      <div class="rounded-2xl bg-[#121517] border border-white/10 p-3.5 space-y-2.5">
+        <label class="flex items-center justify-between gap-2 text-xs font-extrabold text-white cursor-pointer">
+          <span>🏅 Deixar selo no canto da foto</span>
+          <input id="igc-corner-badge-toggle" type="checkbox" checked class="w-4 h-4 accent-[#00e676] rounded cursor-pointer" />
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="space-y-1">
+            <span class="text-gray-400 text-[11px]">Qual selo:</span>
+            <select id="igc-corner-badge-style" class="w-full h-9 px-2.5 rounded-xl bg-[#0b0d0e] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-[#00e676]">
+              <option value="auto">Automático do meu nível</option>
+              <option value="adm">Coroa em Neon Dourado (ADM)</option>
+              <option value="level3">Fênix de Esmeralda (Nível 3)</option>
+              <option value="level2">Selo de Social (Nível 2)</option>
+              <option value="level1">Selo Normal (Nível 1)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-gray-400 text-[11px]">Canto da foto:</span>
+            <select id="igc-corner-badge-pos" class="w-full h-9 px-2.5 rounded-xl bg-[#0b0d0e] border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-[#00e676]">
+              <option value="br">Inferior Direito</option>
+              <option value="bl">Inferior Esquerdo</option>
+              <option value="tr">Superior Direito</option>
+              <option value="tl">Superior Esquerdo</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="igc-corner-badge-preview" class="text-[11px] text-gray-400"></p>
+      </div>
+
+      <div id="igc-step2-meta" class="text-xs text-gray-400 px-1"></div>
+      <button id="btn-igc-share" type="button" class="w-full py-3.5 rounded-2xl bg-[#3897f0] hover:bg-blue-500 text-white font-extrabold text-sm cursor-pointer">Compartilhar</button>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toast-box" class="overlay-hidden fixed top-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-2xl bg-[#181c1f] border border-[#00e676]/60 text-xs font-bold text-white shadow-xl whitespace-nowrap"></div>
+
+  <!-- ==================== JAVASCRIPT (100% LOCAL / OFFLINE) ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      var KEYS = {
+        session: "virtus_session_v1",
+        profiles: "virtus_profiles_v1",
+        news: "virtus_news_v1",
+        cart: "virtus_cart_v1",
+        metrics: "virtus_metrics_v1",
+        posts: "virtus_posts_v1",
+        stories: "virtus_stories_v1",
+        highlights: "virtus_highlights_v1",
+        following: "virtus_following_v1",
+        followers: "virtus_followers_v1",
+        messages: "virtus_messages_v1",
+        searchHist: "virtus_search_hist_v1",
+        snapshot: "virtus_saved_snapshot_v1",
+        baseline: "virtus_reference_baseline_v1",
+        socialTheme: "virtus_social_theme_v1",
+        legacyReelsTheme: "virtus_reels_theme_v1",
+        cornerBadge: "virtus_corner_badge_v1"
+      };
+
+      var PRODUCTS = [
+        { id: "MLB-101", name: "Fone Bluetooth TWS Pro ANC", cat: "Eletrônicos", price: 119.90 },
+        { id: "MLB-102", name: "Teclado Mecânico Compacto 60% RGB", cat: "Games", price: 189.00 },
+        { id: "MLB-103", name: "Mouse Sem Fio Ultraleve 26K DPI", cat: "Games", price: 159.90 },
+        { id: "MLB-104", name: "Suporte Articulado para Monitor", cat: "Casa & Decoração", price: 129.00 },
+        { id: "MLB-105", name: "Microfone Condensador USB Studio", cat: "Eletrônicos", price: 149.90 },
+        { id: "MLB-106", name: "Hub USB-C 7 em 1 HDMI 4K", cat: "Celulares", price: 89.90 },
+        { id: "MLB-107", name: "Smartwatch Fitness Tela AMOLED", cat: "Esportes", price: 199.90 },
+        { id: "MLB-108", name: "Perfume Masculino Importado 100ml", cat: "Beleza", price: 139.00 },
+        { id: "MLB-109", name: "Jaqueta Corta-Vento Minimalista", cat: "Moda", price: 149.00 },
+        { id: "MLB-110", name: "Luminária LED de Mesa Touch", cat: "Ofertas", price: 69.90 }
+      ];
+
+      var SOCIAL_LINKS = [
+        { name: "TikTok", url: "#" },
+        { name: "Instagram", url: "#" },
+        { name: "YouTube", url: "#" },
+        { name: "Facebook", url: "#" },
+        { name: "X / Twitter", url: "#" },
+        { name: "Telegram", url: "#" },
+        { name: "E-mail", url: "mailto:contato@virtusshop.local" },
+        { name: "WhatsApp", url: "#" }
+      ];
+
+      var PAYMENT_BADGES = ["MasterCard", "Visa", "Pix", "Elo", "Hipercard", "Mercado Pago", "Boleto"];
+
+      // Level 1 Normal Badge (blue with white checkmark)
+      var SVG_LEVEL_1 = '<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="vBadgeBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#1d9bf0"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><path d="M32 3l6.4 4.4 7.8-.6 2.9 7.2 7.2 2.9-.6 7.8L61 32l-4.4 6.4.6 7.8-7.2 2.9-2.9 7.2-7.8-.6L32 61l-6.4-4.4-7.8.6-2.9-7.2-7.2-2.9.6-7.8L3 32l4.4-6.4-.6-7.8 7.2-2.9 2.9-7.2 7.8.6L32 3z" fill="url(#vBadgeBlue)"/><path d="M21.5 32.5l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      // Level 2 Social Badge (pink/purple/amber ring + play icon)
+      var SVG_LEVEL_2 = '<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="vBadgeSocial" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="48%" stop-color="#ec4899"/><stop offset="100%" stop-color="#9333ea"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#vBadgeSocial)"/><circle cx="32" cy="32" r="22.5" fill="#1b0d26"/><rect x="20.5" y="21.5" width="23" height="21" rx="6" fill="none" stroke="#ffffff" stroke-width="2.6"/><path d="M29.5 27.5l8 4.5-8 4.5v-9z" fill="#ffffff"/></svg>';
+
+      // Level 3 PRO Badge: Crisp symmetrical Emerald Phoenix
+      var SVG_LEVEL_3 = '<svg viewBox="0 0 64 64" class="w-full h-full"><defs><radialGradient id="vPhoenixEmeraldBg" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="#059669"/><stop offset="70%" stop-color="#064e3b"/><stop offset="100%" stop-color="#022c22"/></radialGradient><linearGradient id="vPhoenixWingGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="55%" stop-color="#34d399"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#vPhoenixEmeraldBg)" stroke="#6ee7b7" stroke-width="2.6"/><path d="M32 13l2.6 4.5L32 21l-2.6-3.5L32 13z" fill="#d1fae5"/><path d="M32 21c2.8 0 4.8 2 4.8 4.6 0 1.8-1 3.3-2.5 4.1 5.2-.4 10.6-2.5 14.7-6.8-.6 5.8-4.4 10.5-9.8 12.2 3.2 1.8 5.6 4.7 6.8 8.3-3.1-1.3-5.8-1.6-8.2-.8L32 51l-1.8-2.9c-2.4-.8-5.1-.5-8.2.8 1.2-3.6 3.6-6.5 6.8-8.3-5.4-1.7-9.2-6.4-9.8-12.2 4.1 4.3 9.5 6.4 14.7 6.8-1.5-.8-2.5-2.3-2.5-4.1 0-2.6 2-4.6 4.8-4.6z" fill="url(#vPhoenixWingGrad)"/><circle cx="32" cy="25.2" r="1.3" fill="#022c22"/></svg>';
+
+      // ADM Badge: Neon Gold Crown
+      var SVG_GOLD_ADM = '<svg viewBox="0 0 64 64" class="w-4 h-4 gold-badge-shimmer"><defs><radialGradient id="vNeonCrownBg" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#451a03"/><stop offset="75%" stop-color="#1c0d02"/><stop offset="100%" stop-color="#090602"/></radialGradient><linearGradient id="vNeonGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#vNeonCrownBg)" stroke="#fef08a" stroke-width="2.8"/><path d="M16 39l3.2-16 8.8 7 4-11 4 11 8.8-7L48 39H16z" fill="#facc15" fill-opacity="0.28" stroke="url(#vNeonGoldStroke)" stroke-width="2.4" stroke-linejoin="round"/><rect x="16.5" y="41.5" width="31" height="4.5" rx="2.2" fill="#fef08a"/><circle cx="32" cy="15.5" r="2.2" fill="#fef9c3"/><circle cx="18.8" cy="20.5" r="1.8" fill="#fef9c3"/><circle cx="45.2" cy="20.5" r="1.8" fill="#fef9c3"/></svg>';
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function safeRead(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      var session = safeRead(KEYS.session, { role: "anon", id: "892", name: "Visitante", flag: "🇧🇷", country: "Brasil", bio: "", plan: 0 });
+      var profiles = safeRead(KEYS.profiles, {});
+      var cornerBadgePrefs = safeRead(KEYS.cornerBadge, { enabled: true, pos: "br", style: "auto" });
+      var news = safeRead(KEYS.news, [
+        {
+          title: "Virtus Social em tela cheia + Selos no canto da foto!",
+          body: "Troque entre Colorido, Preto e Branco, publique com o botão + estilo Instagram, coloque selos no canto das fotos e volte ao Marketplace quando quiser.",
+          golden: true
+        }
+      ]);
+      var cart = safeRead(KEYS.cart, []);
+      var metrics = safeRead(KEYS.metrics, { entries: 0, buyClicks: 0, log: [] });
+      var posts = safeRead(KEYS.posts, []);
+      var stories = safeRead(KEYS.stories, []);
+      var highlights = safeRead(KEYS.highlights, []);
+      var following = safeRead(KEYS.following, []);
+      var followers = safeRead(KEYS.followers, []);
+      var messages = safeRead(KEYS.messages, []);
+      var searchHistory = safeRead(KEYS.searchHist, []);
+
+      var socialTheme = "colorful";
+      try {
+        var savedTheme = localStorage.getItem(KEYS.socialTheme) || localStorage.getItem(KEYS.legacyReelsTheme);
+        if (savedTheme === "colorful" || savedTheme === "dark" || savedTheme === "light") {
+          socialTheme = savedTheme;
+        }
+      } catch (e) {}
+
+      var activeView = "social";
+      var activeSocialSub = "home";
+      var activeCategory = "Todos";
+      var activeProduct = null;
+      var followedInfiniteMultiplier = 1;
+      var reelState = { liked: false, likes: 0, comments: 0, saved: false, friendsOnly: false, slideIdx: 0 };
+      var toastTimer = null;
+
+      var igcState = {
+        mode: "POST",
+        step: 1,
+        library: [],
+        selectedIndices: [],
+        previewIndex: -1,
+        multiSelect: false,
+        fitCover: true,
+        filterClass: "igc-filter-normal",
+        effectClass: "",
+        aiLabeled: false,
+        musicTitle: "",
+        drawActive: false
+      };
+
+      function showToast(msg) {
+        try {
+          var box = document.getElementById("toast-box");
+          if (!box) return;
+          box.textContent = msg;
+          box.classList.remove("overlay-hidden");
+          box.style.display = "block";
+          box.style.visibility = "visible";
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            box.classList.add("overlay-hidden");
+            box.style.display = "none";
+          }, 2600);
+        } catch (e) {}
+      }
+
+      function setOverlay(id, show) {
+        try {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (show) {
+            el.classList.remove("overlay-hidden", "modal-hidden");
+            el.style.display = "flex";
+            el.style.visibility = "visible";
+            el.style.pointerEvents = "auto";
+          } else {
+            el.classList.add("overlay-hidden");
+            el.style.display = "none";
+            el.style.visibility = "hidden";
+            el.style.pointerEvents = "none";
+          }
+        } catch (e) {}
+      }
+
+      function closeAllOverlays() {
+        ["left-drawer-backdrop", "modal-auth", "modal-product", "modal-cart", "modal-ai", "modal-gallery-perm", "modal-story-viewer", "modal-ig-composer"].forEach(function (id) {
+          setOverlay(id, false);
+        });
+      }
+
+      function pushActivity(text) {
+        if (!Array.isArray(metrics.log)) metrics.log = [];
+        metrics.log.unshift({ time: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), text: text });
+        metrics.log = metrics.log.slice(0, 25);
+      }
+
+      function saveAll() {
+        if (session && session.id) {
+          profiles[session.id] = Object.assign({}, profiles[session.id] || {}, {
+            id: session.id,
+            name: session.name,
+            bio: session.bio,
+            plan: session.plan || 0
+          });
+        }
+        safeWrite(KEYS.session, session);
+        safeWrite(KEYS.profiles, profiles);
+        safeWrite(KEYS.cornerBadge, cornerBadgePrefs);
+        safeWrite(KEYS.news, news);
+        safeWrite(KEYS.cart, cart);
+        safeWrite(KEYS.metrics, metrics);
+        safeWrite(KEYS.posts, posts);
+        safeWrite(KEYS.stories, stories);
+        safeWrite(KEYS.highlights, highlights);
+        safeWrite(KEYS.following, following);
+        safeWrite(KEYS.followers, followers);
+        safeWrite(KEYS.messages, messages);
+        safeWrite(KEYS.searchHist, searchHistory);
+      }
+
+      function savePerfectSnapshot() {
+        var snap = { savedAt: new Date().toLocaleString("pt-BR"), session: session, profiles: profiles, news: news, cart: cart, metrics: metrics, posts: posts, stories: stories, highlights: highlights, following: following, cornerBadgePrefs: cornerBadgePrefs };
+        safeWrite(KEYS.snapshot, snap);
+        safeWrite(KEYS.baseline, snap);
+        updateSnapshotUI();
+        showToast("💾 Versão Perfeita salva com sucesso!");
+      }
+
+      function restorePerfectSnapshot() {
+        var snap = safeRead(KEYS.snapshot, null) || safeRead(KEYS.baseline, null);
+        if (!snap) return showToast("Nenhuma Versão Perfeita salva.");
+        if (snap.profiles) profiles = snap.profiles;
+        if (snap.news) news = snap.news;
+        if (snap.cart) cart = snap.cart;
+        if (snap.metrics) metrics = snap.metrics;
+        if (snap.posts) posts = snap.posts;
+        if (snap.stories) stories = snap.stories;
+        if (snap.highlights) highlights = snap.highlights;
+        if (snap.following) following = snap.following;
+        if (snap.cornerBadgePrefs) cornerBadgePrefs = snap.cornerBadgePrefs;
+        saveAll();
+        renderAll();
+        showToast("↺ Versão Perfeita restaurada!");
+      }
+
+      function updateSnapshotUI() {
+        var el = document.getElementById("snapshot-status-text");
+        var snap = safeRead(KEYS.snapshot, null) || safeRead(KEYS.baseline, null);
+        if (el) el.textContent = snap ? ("Última versão perfeita salva em " + snap.savedAt + " (" + KEYS.snapshot + ").") : "Nenhum snapshot salvo ainda.";
+      }
+
+      function getCurrentPhoto() {
+        return (profiles[session.id] && profiles[session.id].photo) ? profiles[session.id].photo : "";
+      }
+
+      function getUserBadgeInfo(authorId, authorIsAdm) {
+        if (authorIsAdm || authorId === "∞" || (session.id === authorId && session.role === "adm")) {
+          return { svg: SVG_GOLD_ADM, label: "Coroa em Neon Dourado (ADM)" };
+        }
+        var prof = (authorId && profiles && profiles[authorId]) ? profiles[authorId] : null;
+        var plan = (prof && typeof prof.plan === "number") ? prof.plan : (session.id === authorId ? (session.plan || 0) : 0);
+        if (plan >= 3) return { svg: SVG_LEVEL_3, label: "Fênix de Esmeralda (Nível 3)" };
+        if (plan === 2) return { svg: SVG_LEVEL_2, label: "Selo de Social (Nível 2)" };
+        if (plan === 1) return { svg: SVG_LEVEL_1, label: "Selo Normal (Nível 1)" };
+        return { svg: "", label: "" };
+      }
+
+      function getSelectedCornerBadgeInfo() {
+        var selEl = document.getElementById("igc-corner-badge-style");
+        var styleVal = (selEl && selEl.value) ? selEl.value : (cornerBadgePrefs.style || "auto");
+        if (styleVal === "adm") return { svg: SVG_GOLD_ADM, label: "Coroa em Neon Dourado (ADM)" };
+        if (styleVal === "level3") return { svg: SVG_LEVEL_3, label: "Fênix de Esmeralda (Nível 3)" };
+        if (styleVal === "level2") return { svg: SVG_LEVEL_2, label: "Selo de Social (Nível 2)" };
+        if (styleVal === "level1") return { svg: SVG_LEVEL_1, label: "Selo Normal (Nível 1)" };
+        return getUserBadgeInfo(session.id, session.role === "adm");
+      }
+
+      function getCornerPosClass(pos) {
+        if (pos === "bl") return "bottom-2.5 left-2.5";
+        if (pos === "tr") return "top-2.5 right-2.5";
+        if (pos === "tl") return "top-2.5 left-2.5";
+        return "bottom-2.5 right-2.5";
+      }
+
+      function renderPhotoCornerBadgeHtml(badgeSvg, pos, showCorner) {
+        if (!showCorner || !badgeSvg) return "";
+        return (
+          '<span aria-hidden="true" class="pointer-events-none absolute z-[5] ' + getCornerPosClass(pos) + ' w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm p-0.5 shadow-lg flex items-center justify-center">' +
+            badgeSvg +
+          '</span>'
+        );
+      }
+
+      function applySocialTheme(themeName) {
+        socialTheme = (themeName === "dark" || themeName === "light" || themeName === "colorful") ? themeName : "colorful";
+        try {
+          localStorage.setItem(KEYS.socialTheme, socialTheme);
+          localStorage.setItem(KEYS.legacyReelsTheme, socialTheme);
+        } catch (e) {}
+
+        var sec = document.getElementById("view-social");
+        if (sec) {
+          sec.classList.remove("vr-colorful", "vr-dark", "vr-light");
+          sec.classList.add("vr-" + socialTheme);
+        }
+
+        var bar = document.getElementById("social-bottom-bar");
+        if (bar) {
+          bar.classList.remove("vr-bar-colorful", "vr-bar-dark", "vr-bar-light");
+          bar.classList.add("vr-bar-" + socialTheme);
+        }
+
+        document.querySelectorAll("[data-vr-theme]").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-vr-theme") === socialTheme);
+        });
+
+        syncSocialBarIcons();
+      }
+
+      function syncSocialBarIcons() {
+        var order = ["home", "reels", "chat", "search", "profile"];
+        var btns = document.querySelectorAll("#social-bottom-bar .social-bar-btn");
+        var idleColor = socialTheme === "light" ? "#64748b" : (socialTheme === "dark" ? "#9ca3af" : "rgba(255,255,255,0.68)");
+        var activeColor = socialTheme === "light" ? "#0f172a" : "#ffffff";
+
+        btns.forEach(function (btn, idx) {
+          var sub = order[idx];
+          var isActive = sub === activeSocialSub;
+          if (idx < 4) {
+            btn.style.color = isActive ? activeColor : idleColor;
+          } else {
+            var orb = document.getElementById("social-bar-avatar-orb");
+            if (orb) {
+              orb.style.outline = isActive ? ("2px solid " + activeColor) : "none";
+            }
+          }
+        });
+      }
+
+      function switchView(viewName) {
+        activeView = viewName;
+        closeAllOverlays();
+
+        var isSocial = viewName === "social";
+        var header = document.getElementById("site-header");
+        var footer = document.getElementById("site-footer");
+        var bottomBar = document.getElementById("social-bottom-bar");
+        var mainEl = document.getElementById("site-main");
+
+        if (header) header.classList.toggle("hidden", isSocial);
+        if (footer) footer.classList.toggle("hidden", isSocial);
+        if (bottomBar) bottomBar.classList.toggle("hidden", !isSocial);
+        if (mainEl) {
+          mainEl.className = isSocial ? "w-full" : "max-w-6xl mx-auto px-3 sm:px-5 py-5 space-y-6";
+        }
+
+        ["view-social", "view-marketplace", "view-plans", "view-profile", "view-admin"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", id !== "view-" + viewName);
+        });
+
+        var mMenu = document.getElementById("drawer-marketplace-menu");
+        var sMenu = document.getElementById("drawer-social-only-menu");
+        if (mMenu) mMenu.classList.toggle("hidden", isSocial);
+        if (sMenu) sMenu.classList.toggle("hidden", !isSocial);
+
+        if (isSocial) {
+          applySocialTheme(socialTheme);
+          switchSocialSub(activeSocialSub || "home");
+        } else if (viewName === "admin") {
+          updateAdminStats();
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function switchSocialSub(sub) {
+        activeSocialSub = sub;
+        ["home", "reels", "chat", "search", "profile"].forEach(function (name) {
+          var pane = document.getElementById("social-pane-" + name);
+          if (pane) pane.classList.toggle("hidden", name !== sub);
+        });
+
+        syncSocialBarIcons();
+
+        if (sub === "home") {
+          followedInfiniteMultiplier = 1;
+          renderSocialHome();
+        } else if (sub === "reels") {
+          renderReelsStage();
+        } else if (sub === "chat") {
+          renderChat();
+        } else if (sub === "search") {
+          renderSearchUI();
+        } else if (sub === "profile") {
+          renderInstagramSocialProfile();
+        }
+      }
+
+      function renderStoriesRow() {
+        var bar = document.getElementById("social-stories-bar");
+        if (!bar) return;
+
+        var myName = session.name || "Visitante";
+        var myPhoto = getCurrentPhoto();
+        var myStories = stories.filter(function (s) { return String(s.authorId) === String(session.id); });
+        var hasMyStory = myStories.length > 0;
+
+        var html =
+          '<div class="flex flex-col items-center gap-1 shrink-0">' +
+            '<div class="relative w-16 h-16 ' + (hasMyStory ? "story-ring-active rounded-full" : "story-ring-idle rounded-full") + ' flex items-center justify-center">' +
+              '<button id="btn-story-self-open" type="button" class="w-full h-full rounded-full bg-[#121517] flex items-center justify-center text-lg font-black text-white overflow-hidden cursor-pointer">' +
+                (myPhoto ? '<img src="' + escapeHtml(myPhoto) + '" class="w-full h-full object-cover" alt="" />' : escapeHtml(myName.charAt(0).toUpperCase())) +
+              '</button>' +
+              '<button id="btn-story-self-plus" type="button" aria-label="Adicionar story da galeria" class="w-6 h-6 rounded-full bg-white text-[#0b0d0e] font-black text-sm flex items-center justify-center shadow cursor-pointer" style="position:absolute;right:-2px;bottom:-2px">+</button>' +
+            '</div>' +
+            '<span class="vr-muted text-[11px] font-semibold">Seu story</span>' +
+          '</div>';
+
+        var followedStories = stories.filter(function (s) {
+          return String(s.authorId) !== String(session.id) && following.indexOf(String(s.authorId)) >= 0;
+        });
+
+        followedStories.forEach(function (st, idx) {
+          html +=
+            '<div class="flex flex-col items-center gap-1 shrink-0">' +
+              '<button type="button" data-view-followed-story="' + idx + '" class="w-16 h-16 rounded-full story-ring-active flex items-center justify-center cursor-pointer">' +
+                '<span class="w-full h-full rounded-full bg-[#121517] flex items-center justify-center text-sm font-extrabold text-white">' +
+                  escapeHtml(String(st.authorName || "U").charAt(0).toUpperCase()) +
+                '</span>' +
+              '</button>' +
+              '<span class="vr-muted text-[11px] max-w-[68px] truncate">' + escapeHtml(st.authorName || "") + '</span>' +
+            '</div>';
+        });
+
+        bar.innerHTML = html;
+
+        var plusBtn = document.getElementById("btn-story-self-plus");
+        if (plusBtn) {
+          plusBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            setOverlay("modal-gallery-perm", true);
+          });
+        }
+
+        var selfOpenBtn = document.getElementById("btn-story-self-open");
+        if (selfOpenBtn) {
+          selfOpenBtn.addEventListener("click", function () {
+            if (myStories.length) {
+              openStoryViewer(myStories[myStories.length - 1]);
+            } else {
+              setOverlay("modal-gallery-perm", true);
+            }
+          });
+        }
+
+        bar.querySelectorAll("[data-view-followed-story]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var item = followedStories[Number(btn.getAttribute("data-view-followed-story"))];
+            if (item) openStoryViewer(item);
+          });
+        });
+      }
+
+      function openStoryViewer(st) {
+        var av = document.getElementById("story-viewer-avatar");
+        var au = document.getElementById("story-viewer-author");
+        var ti = document.getElementById("story-viewer-title");
+        var sg = document.getElementById("story-viewer-stage");
+        var ca = document.getElementById("story-viewer-caption");
+        if (av) av.textContent = String(st.authorName || "V").charAt(0).toUpperCase();
+        if (au) au.textContent = st.authorName || "Seu story";
+        if (ti) ti.textContent = st.title || "Story";
+        if (ca) ca.textContent = st.text || "";
+        var cornerHtml = renderPhotoCornerBadgeHtml(st.cornerBadgeSvg || "", st.cornerPos || "br", Boolean(st.cornerBadge));
+        if (sg) {
+          if (st.mediaUrl && st.mediaType === "video") {
+            sg.innerHTML = '<div class="relative w-full h-full flex items-center justify-center"><video src="' + escapeHtml(st.mediaUrl) + '" controls autoplay playsinline class="max-h-[70vh] w-full object-contain"></video>' + cornerHtml + '</div>';
+          } else if (st.mediaUrl) {
+            sg.innerHTML = '<div class="relative w-full h-full flex items-center justify-center"><img src="' + escapeHtml(st.mediaUrl) + '" alt="" class="max-h-[70vh] w-full object-contain" />' + cornerHtml + '</div>';
+          } else {
+            sg.innerHTML = '<div class="relative p-6 text-center space-y-2"><p class="text-base font-extrabold text-white">' + escapeHtml(st.title || "Story") + '</p><p class="text-xs text-gray-300">' + escapeHtml(st.text || "") + '</p>' + cornerHtml + '</div>';
+          }
+        }
+        setOverlay("modal-story-viewer", true);
+      }
+
+      function buildPostCardHtml(post, index) {
+        var authorIdStr = String(post.authorId || "");
+        var isFollowingAuthor = following.indexOf(authorIdStr) >= 0;
+        var canFollow = authorIdStr && authorIdStr !== String(session.id);
+        var commentsArr = Array.isArray(post.comments) ? post.comments : [];
+        var badgeInfo = getUserBadgeInfo(authorIdStr, Boolean(post.isAdm));
+        var badgeHtml = badgeInfo.svg ? '<span class="inline-flex w-4 h-4 align-middle ml-1">' + badgeInfo.svg + '</span>' : "";
+        var showCorner = (typeof post.cornerBadge === "boolean") ? post.cornerBadge : Boolean(cornerBadgePrefs.enabled);
+        var cornerPos = post.cornerPos || cornerBadgePrefs.pos || "br";
+        var cornerSvg = post.cornerBadgeSvg || badgeInfo.svg;
+        var cornerHtml = renderPhotoCornerBadgeHtml(cornerSvg, cornerPos, showCorner);
+
+        var mediaBlock = "";
+        if (post.img) {
+          mediaBlock = '<div class="relative w-full bg-black"><img src="' + escapeHtml(post.img) + '" alt="" data-dbl-like="' + index + '" class="w-full max-h-96 object-cover select-none" />' + cornerHtml + '</div>';
+        } else if (post.text) {
+          mediaBlock = '<div data-dbl-like="' + index + '" class="relative px-4 py-6 bg-black/30 border-y border-white/10 text-sm select-none">' + escapeHtml(post.text) + cornerHtml + '</div>';
+        }
+
+        return (
+          '<article class="vr-card rounded-2xl border overflow-hidden">' +
+            '<div class="p-3 flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<div class="social-avatar-gradient-ring w-9 h-9 shrink-0">' +
+                  '<span class="w-full h-full rounded-full bg-[#121517] flex items-center justify-center text-xs font-black text-white">' +
+                    escapeHtml(String(post.authorName || "U").charAt(0).toUpperCase()) +
+                  '</span>' +
+                '</div>' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-bold truncate flex items-center">' + escapeHtml(post.authorName || "Usuário") + badgeHtml + '</p>' +
+                  '<p class="vr-muted text-[10px]">ID ' + escapeHtml(post.authorId || "---") + '</p>' +
+                '</div>' +
+              '</div>' +
+              (canFollow
+                ? '<button type="button" data-follow-id="' + escapeHtml(authorIdStr) + '" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ' +
+                  (isFollowingAuthor ? "vr-subcard border" : "bg-gradient-to-r from-amber-400 via-pink-500 to-violet-600 text-white") + '">' +
+                  (isFollowingAuthor ? "Seguindo" : "Seguir") +
+                '</button>'
+                : '') +
+            '</div>' +
+            mediaBlock +
+            (post.img && post.text
+              ? '<div class="px-3.5 pt-2.5 text-xs"><strong>' + escapeHtml(post.authorName || "Usuário") + ':</strong> ' + escapeHtml(post.text) + '</div>'
+              : '') +
+            '<div class="p-3 flex items-center justify-between text-sm">' +
+              '<div class="flex items-center gap-4">' +
+                '<button type="button" data-like-post="' + index + '" class="flex items-center gap-1 cursor-pointer ' + (post.liked ? "text-pink-400" : "") + '">' +
+                  '<span>' + (post.liked ? "♥" : "♡") + '</span><span class="text-xs font-bold">' + (post.likes || 0) + '</span>' +
+                '</button>' +
+                '<button type="button" data-toggle-comment="' + index + '" class="flex items-center gap-1 cursor-pointer">' +
+                  '<span>💬</span><span class="text-xs font-bold">' + commentsArr.length + '</span>' +
+                '</button>' +
+                '<button type="button" data-share-post="' + index + '" class="text-xs font-semibold cursor-pointer">➤</button>' +
+              '</div>' +
+              '<button type="button" data-save-post="' + index + '" class="text-xs cursor-pointer">' +
+                (post.saved ? "🔖" : "📑") +
+              '</button>' +
+            '</div>' +
+            '<div id="post-comments-box-' + index + '" class="hidden px-3 pb-3 space-y-2 border-t border-white/10 pt-2">' +
+              '<div class="space-y-1 max-h-28 overflow-y-auto text-xs">' +
+                commentsArr.map(function (c) {
+                  return '<p><strong>' + escapeHtml(c.author) + ':</strong> ' + escapeHtml(c.text) + '</p>';
+                }).join("") +
+              '</div>' +
+              '<div class="flex gap-1.5">' +
+                '<input type="text" data-comment-input="' + index + '" placeholder="Adicionar comentário..." class="flex-1 h-8 px-2.5 rounded-lg bg-black/40 border border-white/15 text-xs text-white" />' +
+                '<button type="button" data-send-comment="' + index + '" class="px-3 h-8 rounded-lg bg-gradient-to-r from-amber-400 via-pink-500 to-violet-600 text-white font-bold text-xs cursor-pointer">Postar</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderSocialHome() {
+        renderStoriesRow();
+
+        var followedLabel = document.getElementById("followed-count-label");
+        if (followedLabel) followedLabel.textContent = following.length + " seguindo";
+
+        var followedPosts = posts.filter(function (p) {
+          return String(p.authorId) === String(session.id) || following.indexOf(String(p.authorId)) >= 0;
+        });
+
+        var otherPosts = posts.filter(function (p) {
+          return String(p.authorId) !== String(session.id) && following.indexOf(String(p.authorId)) < 0;
+        });
+
+        var followedEl = document.getElementById("followed-posts-feed");
+        var sentinelEl = document.getElementById("followed-infinite-sentinel");
+
+        if (followedEl) {
+          if (!followedPosts.length) {
+            followedEl.innerHTML =
+              '<div class="vr-card rounded-2xl border p-5 text-center space-y-3">' +
+                '<div class="space-y-1">' +
+                  '<p class="text-xs font-extrabold">Nenhum post de contas seguidas ainda</p>' +
+                  '<p class="vr-muted text-[11px]">Publique o seu primeiro conteúdo ou acesse os módulos do Virtus.</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center justify-center gap-2">' +
+                  '<button id="btn-empty-new-post" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-pink-500 to-violet-600 text-white font-extrabold text-xs cursor-pointer">+ Novo Post</button>' +
+                  '<button type="button" data-nav="marketplace" class="vr-subcard px-3.5 py-2 rounded-xl border font-bold text-xs cursor-pointer">🛍️ Marketplace</button>' +
+                  '<button type="button" data-social-sub="reels" class="vr-subcard px-3.5 py-2 rounded-xl border font-bold text-xs cursor-pointer">🎬 Reels</button>' +
+                  '<button type="button" data-nav="plans" class="vr-subcard px-3.5 py-2 rounded-xl border font-bold text-xs cursor-pointer">🏅 Planos</button>' +
+                '</div>' +
+              '</div>';
+            var emptyNewPostBtn = document.getElementById("btn-empty-new-post");
+            if (emptyNewPostBtn) {
+              emptyNewPostBtn.addEventListener("click", function () { openIgComposer("POST"); });
+            }
+            followedEl.querySelectorAll("[data-nav]").forEach(function (btn) {
+              btn.addEventListener("click", function () { switchView(btn.getAttribute("data-nav")); });
+            });
+            followedEl.querySelectorAll("[data-social-sub]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                switchView("social");
+                switchSocialSub(btn.getAttribute("data-social-sub"));
+              });
+            });
+            if (sentinelEl) sentinelEl.innerHTML = "";
+          } else {
+            var expanded = [];
+            for (var m = 0; m < followedInfiniteMultiplier; m++) {
+              for (var i = 0; i < followedPosts.length; i++) {
+                expanded.push({ post: followedPosts[i], realIndex: posts.indexOf(followedPosts[i]) });
+              }
+            }
+            followedEl.innerHTML = expanded.map(function (entry) {
+              return buildPostCardHtml(entry.post, entry.realIndex);
+            }).join("");
+
+            if (sentinelEl) {
+              sentinelEl.innerHTML =
+                '<button id="btn-load-more-followed" type="button" class="vr-subcard px-4 py-1.5 rounded-full border text-[11px] font-bold cursor-pointer">' +
+                  'Carregar mais conteúdos de quem você segue ↓' +
+                '</button>';
+              var loadMoreBtn = document.getElementById("btn-load-more-followed");
+              if (loadMoreBtn) {
+                loadMoreBtn.addEventListener("click", function () {
+                  followedInfiniteMultiplier += 1;
+                  renderSocialHome();
+                });
+              }
+            }
+          }
+        }
+
+        var sugEl = document.getElementById("suggested-posts-feed");
+        if (sugEl) {
+          sugEl.innerHTML = otherPosts.length
+            ? otherPosts.map(function (p) { return buildPostCardHtml(p, posts.indexOf(p)); }).join("")
+            : '<div class="vr-card rounded-2xl border p-5 text-center text-xs vr-muted">Nenhuma sugestão disponível no momento.</div>';
+        }
+
+        document.querySelectorAll("[data-follow-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var targetId = String(btn.getAttribute("data-follow-id"));
+            var pos = following.indexOf(targetId);
+            if (pos >= 0) {
+              following.splice(pos, 1);
+              showToast("Deixou de seguir.");
+            } else {
+              following.push(targetId);
+              showToast("Seguindo!");
+            }
+            saveAll();
+            renderSocialHome();
+            renderInstagramSocialProfile();
+          });
+        });
+
+        function toggleLikeAtIndex(idx) {
+          var p = posts[idx];
+          if (!p) return;
+          p.liked = !p.liked;
+          p.likes = Math.max(0, (p.likes || 0) + (p.liked ? 1 : -1));
+          saveAll();
+          renderSocialHome();
+          renderInstagramSocialProfile();
+        }
+
+        document.querySelectorAll("[data-like-post]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            toggleLikeAtIndex(Number(btn.getAttribute("data-like-post")));
+          });
+        });
+
+        document.querySelectorAll("[data-dbl-like]").forEach(function (el) {
+          el.addEventListener("dblclick", function () {
+            var idx = Number(el.getAttribute("data-dbl-like"));
+            if (!posts[idx]) return;
+            if (!posts[idx].liked) toggleLikeAtIndex(idx);
+            showToast("♥ Curtido!");
+          });
+        });
+
+        document.querySelectorAll("[data-toggle-comment]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var box = document.getElementById("post-comments-box-" + btn.getAttribute("data-toggle-comment"));
+            if (box) box.classList.toggle("hidden");
+          });
+        });
+
+        document.querySelectorAll("[data-send-comment]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-send-comment"));
+            var inp = document.querySelector('[data-comment-input="' + idx + '"]');
+            var p = posts[idx];
+            if (!p || !inp) return;
+            var txt = inp.value.trim();
+            if (!txt) return;
+            if (!Array.isArray(p.comments)) p.comments = [];
+            p.comments.push({ author: session.name || "Visitante", text: txt });
+            inp.value = "";
+            saveAll();
+            renderSocialHome();
+            var box = document.getElementById("post-comments-box-" + idx);
+            if (box) box.classList.remove("hidden");
+          });
+        });
+
+        document.querySelectorAll("[data-share-post]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            showToast("Link da publicação copiado.");
+          });
+        });
+
+        document.querySelectorAll("[data-save-post]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-save-post"));
+            var p = posts[idx];
+            if (!p) return;
+            p.saved = !p.saved;
+            saveAll();
+            renderSocialHome();
+            showToast(p.saved ? "Salvo!" : "Removido dos salvos.");
+          });
+        });
+      }
+
+      function renderReelsStage() {
+        var msg = document.getElementById("reel-empty-message");
+        if (msg) msg.textContent = "Não tem vídeo ainda";
+        var lc = document.getElementById("reel-like-count");
+        var cc = document.getElementById("reel-comment-count");
+        if (lc) {
+          lc.textContent = String(reelState.likes);
+          if (lc.previousElementSibling) lc.previousElementSibling.textContent = reelState.liked ? "♥" : "♡";
+        }
+        if (cc) cc.textContent = String(reelState.comments);
+      }
+
+      function renderChat() {
+        var box = document.getElementById("social-chat-messages");
+        if (!box) return;
+        if (!messages.length) {
+          box.innerHTML = '<p class="vr-muted text-center py-8">Nenhuma mensagem ainda. Inicie uma conversa abaixo.</p>';
+          return;
+        }
+        box.innerHTML = messages.map(function (m) {
+          return '<div class="p-2 rounded-xl bg-black/40 border border-white/10"><strong>' + escapeHtml(m.sender) + ':</strong> ' + escapeHtml(m.text) + '</div>';
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderSearchUI() {
+        var histEl = document.getElementById("social-search-history");
+        if (histEl) {
+          histEl.innerHTML = searchHistory.length
+            ? searchHistory.map(function (term) {
+                return '<button type="button" data-hist-term="' + escapeHtml(term) + '" class="vr-subcard px-2.5 py-1 rounded-full border cursor-pointer">' + escapeHtml(term) + '</button>';
+              }).join("")
+            : '<span class="vr-muted">Nenhuma busca recente.</span>';
+          histEl.querySelectorAll("[data-hist-term]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var inp = document.getElementById("social-search-input");
+              if (inp) inp.value = btn.getAttribute("data-hist-term");
+              runSocialSearch();
+            });
+          });
+        }
+        runSocialSearch();
+      }
+
+      function runSocialSearch() {
+        var inp = document.getElementById("social-search-input");
+        var resEl = document.getElementById("social-search-results");
+        if (!inp || !resEl) return;
+        var q = inp.value.trim().toLowerCase();
+        if (!q) {
+          resEl.innerHTML = '<p class="vr-muted">Digite um ID ou nick para buscar.</p>';
+          return;
+        }
+        var matched = Object.values(profiles).filter(function (pr) {
+          return String(pr.id || "").toLowerCase().indexOf(q) >= 0 || String(pr.name || "").toLowerCase().indexOf(q) >= 0;
+        });
+        if (!matched.length) {
+          resEl.innerHTML = '<p class="vr-muted">Nenhum perfil encontrado para "' + escapeHtml(q) + '".</p>';
+          return;
+        }
+        resEl.innerHTML = matched.map(function (pr) {
+          var isF = following.indexOf(String(pr.id)) >= 0;
+          return '<div class="p-2.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between">' +
+            '<div><p class="font-bold">' + escapeHtml(pr.name || "") + '</p><p class="vr-muted text-[11px]">ID ' + escapeHtml(pr.id || "") + '</p></div>' +
+            '<button type="button" data-search-follow="' + escapeHtml(pr.id) + '" class="px-3 py-1 rounded-lg bg-gradient-to-r from-amber-400 via-pink-500 to-violet-600 text-white font-bold cursor-pointer">' +
+              (isF ? "Seguindo" : "Seguir") +
+            '</button></div>';
+        }).join("");
+
+        resEl.querySelectorAll("[data-search-follow]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = String(btn.getAttribute("data-search-follow"));
+            var pos = following.indexOf(id);
+            if (pos >= 0) following.splice(pos, 1);
+            else following.push(id);
+            saveAll();
+            runSocialSearch();
+            renderSocialHome();
+          });
+        });
+      }
+
+      function renderInstagramSocialProfile() {
+        var name = session.name || "Visitante";
+        var nick = name.toLowerCase().replace(/[^a-z0-9._]/g, "") || "visitante";
+        var photo = getCurrentPhoto();
+        var badgeInfo = getUserBadgeInfo(session.id, session.role === "adm");
+
+        var nickEl = document.getElementById("ig-prof-nick");
+        if (nickEl) nickEl.innerHTML = escapeHtml(nick) + (badgeInfo.svg ? ' <span class="inline-flex w-4 h-4 align-middle">' + badgeInfo.svg + '</span>' : "");
+        document.getElementById("ig-prof-id-label").textContent = "ID " + (session.id || "---");
+        document.getElementById("ig-prof-name").textContent = name;
+        document.getElementById("ig-prof-bio").textContent = session.bio || "Adicione uma bio no botão Editar perfil.";
+
+        var avInner = document.getElementById("ig-prof-avatar-inner");
+        if (avInner) {
+          avInner.innerHTML = photo ? '<img src="' + escapeHtml(photo) + '" class="w-full h-full object-cover" alt="" />' : escapeHtml(name.charAt(0).toUpperCase());
+        }
+
+        var myPosts = posts.filter(function (p) { return String(p.authorId) === String(session.id); });
+        document.getElementById("ig-stat-posts").textContent = String(myPosts.length);
+        document.getElementById("ig-stat-followers").textContent = String(followers.length);
+        document.getElementById("ig-stat-following").textContent = String(following.length);
+
+        document.getElementById("ig-edit-name-input").value = name;
+        document.getElementById("ig-edit-bio-input").value = session.bio || "";
+
+        var hRow = document.getElementById("ig-highlights-row");
+        if (hRow) {
+          hRow.innerHTML = highlights.map(function (h) {
+            return '<div class="flex flex-col items-center gap-1 shrink-0">' +
+              '<span class="w-14 h-14 rounded-full vr-subcard border flex items-center justify-center text-xs font-bold">★</span>' +
+              '<span class="vr-muted text-[11px] max-w-[64px] truncate">' + escapeHtml(h.title) + '</span>' +
+            '</div>';
+          }).join("");
+        }
+
+        var grid = document.getElementById("ig-profile-posts-grid");
+        if (grid) {
+          grid.innerHTML = myPosts.length
+            ? myPosts.map(function (p) {
+                var cHtml = renderPhotoCornerBadgeHtml(p.cornerBadgeSvg || badgeInfo.svg, p.cornerPos || cornerBadgePrefs.pos || "br", Boolean(p.cornerBadge));
+                return '<div class="relative aspect-square rounded-lg bg-black/40 border border-white/10 p-2 flex items-center justify-center text-center text-[11px] overflow-hidden">' +
+                  (p.img ? '<img src="' + escapeHtml(p.img) + '" class="w-full h-full object-cover" alt="" />' : escapeHtml(p.text || "")) +
+                  cHtml +
+                '</div>';
+              }).join("")
+            : '<div class="vr-muted col-span-3 py-8 text-center text-xs">Nenhuma postagem ainda.</div>';
+        }
+      }
+
+      /* Instagram-style "Novo post" Composer */
+      function openIgComposer(defaultMode) {
+        igcState.mode = defaultMode || "POST";
+        igcState.step = 1;
+        setIgcStep(1);
+        setIgcMode(igcState.mode);
+        renderIgcGrid();
+        renderIgcPreview();
+        setOverlay("modal-ig-composer", true);
+      }
+
+      function setIgcMode(mode) {
+        igcState.mode = mode;
+        var titles = { POST: "Novo post", STORY: "Novo story", INSTANTS: "Novo instants", REELS: "Novo reel" };
+        var hTitle = document.getElementById("igc-header-title");
+        if (hTitle) hTitle.textContent = titles[mode] || "Novo post";
+        document.querySelectorAll("#modal-ig-composer .igc-mode-tab").forEach(function (btn) {
+          var active = btn.getAttribute("data-igc-mode") === mode;
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("border-b-2", active);
+          btn.classList.toggle("border-white", active);
+          btn.classList.toggle("text-gray-400", !active);
+        });
+      }
+
+      function setIgcStep(stepNum) {
+        igcState.step = stepNum;
+        var s1 = document.getElementById("igc-step-1");
+        var s2 = document.getElementById("igc-step-2");
+        var nextBtn = document.getElementById("btn-igc-next");
+        if (stepNum === 1) {
+          if (s1) s1.classList.remove("hidden");
+          if (s2) s2.classList.add("hidden");
+          if (nextBtn) nextBtn.classList.remove("hidden");
+        } else {
+          if (s1) s1.classList.add("hidden");
+          if (s2) s2.classList.remove("hidden");
+          if (nextBtn) nextBtn.classList.add("hidden");
+
+          var thumbEl = document.getElementById("igc-step2-thumb");
+          var metaEl = document.getElementById("igc-step2-meta");
+          var activeIdx = igcState.previewIndex >= 0 ? igcState.previewIndex : (igcState.selectedIndices[0] >= 0 ? igcState.selectedIndices[0] : -1);
+          var item = activeIdx >= 0 ? igcState.library[activeIdx] : null;
+
+          var cTgl = document.getElementById("igc-corner-badge-toggle");
+          var cPos = document.getElementById("igc-corner-badge-pos");
+          var cStyle = document.getElementById("igc-corner-badge-style");
+          var cPrev = document.getElementById("igc-corner-badge-preview");
+
+          if (cTgl) cTgl.checked = Boolean(cornerBadgePrefs.enabled);
+          if (cPos) cPos.value = cornerBadgePrefs.pos || "br";
+          if (cStyle) cStyle.value = cornerBadgePrefs.style || "auto";
+
+          var bInfo = getSelectedCornerBadgeInfo();
+          if (cPrev) {
+            cPrev.textContent = bInfo.label
+              ? ("Selo no canto da foto: " + bInfo.label)
+              : "Escolha um selo acima ou faça login para ativar seu nível.";
+          }
+
+          var cHtml = renderPhotoCornerBadgeHtml(bInfo.svg, cornerBadgePrefs.pos || "br", Boolean(cornerBadgePrefs.enabled));
+          if (thumbEl) {
+            if (!item) thumbEl.innerHTML = '<div class="relative w-full h-full flex items-center justify-center">Sem mídia' + cHtml + '</div>';
+            else if (item.type === "video") thumbEl.innerHTML = '<div class="relative w-full h-full"><video src="' + escapeHtml(item.url) + '" muted playsinline class="w-full h-full object-cover"></video>' + cHtml + '</div>';
+            else thumbEl.innerHTML = '<div class="relative w-full h-full"><img src="' + escapeHtml(item.url) + '" alt="" class="w-full h-full object-cover" />' + cHtml + '</div>';
+          }
+          if (metaEl) metaEl.textContent = "Modo: " + igcState.mode + (igcState.selectedIndices.length > 1 ? (" • " + igcState.selectedIndices.length + " selecionados") : "");
+        }
+      }
+
+      function renderIgcGrid() {
+        var grid = document.getElementById("igc-media-grid");
+        if (!grid) return;
+        var html =
+          '<button id="btn-igc-camera-tile" type="button" aria-label="Câmera" class="aspect-square bg-[#181c1f] border border-white/10 flex flex-col items-center justify-center text-white cursor-pointer">' +
+            '<span class="text-xl">📷</span>' +
+          '</button>';
+
+        igcState.library.forEach(function (item, idx) {
+          var selPos = igcState.selectedIndices.indexOf(idx);
+          var isSel = selPos >= 0;
+          html +=
+            '<button type="button" data-igc-item="' + idx + '" class="relative aspect-square bg-[#121517] border ' + (isSel ? "border-[#3897f0]" : "border-white/10") + ' overflow-hidden cursor-pointer">' +
+              (item.type === "video"
+                ? '<video src="' + escapeHtml(item.url) + '" muted playsinline class="w-full h-full object-cover"></video>'
+                : '<img src="' + escapeHtml(item.url) + '" alt="" class="w-full h-full object-cover" />') +
+              (igcState.multiSelect
+                ? '<span class="w-5 h-5 rounded-full text-[10px] font-black flex items-center justify-center ' + (isSel ? "bg-[#3897f0] text-white" : "bg-black/50 border border-white/60 text-transparent") + '" style="position:absolute;top:4px;right:4px">' + (isSel ? (selPos + 1) : "•") + '</span>'
+                : '') +
+            '</button>';
+        });
+
+        grid.innerHTML = html;
+
+        var camTile = document.getElementById("btn-igc-camera-tile");
+        if (camTile) {
+          camTile.addEventListener("click", function () {
+            var cInp = document.getElementById("igc-camera-file");
+            if (cInp) cInp.click();
+          });
+        }
+
+        grid.querySelectorAll("[data-igc-item]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-igc-item"));
+            igcState.previewIndex = idx;
+            if (igcState.multiSelect) {
+              var found = igcState.selectedIndices.indexOf(idx);
+              if (found >= 0) igcState.selectedIndices.splice(found, 1);
+              else igcState.selectedIndices.push(idx);
+            } else {
+              igcState.selectedIndices = [idx];
+            }
+            renderIgcGrid();
+            renderIgcPreview();
+          });
+        });
+      }
+
+      function renderIgcPreview() {
+        var box = document.getElementById("igc-preview-box");
+        var mediaBox = document.getElementById("igc-preview-media");
+        if (!box || !mediaBox) return;
+
+        box.className = "relative w-full h-full max-w-md mx-auto flex items-center justify-center bg-[#0c0e11] overflow-hidden " + igcState.filterClass + (igcState.effectClass ? (" " + igcState.effectClass) : "");
+
+        var activeIdx = igcState.previewIndex >= 0 ? igcState.previewIndex : (igcState.selectedIndices[0] >= 0 ? igcState.selectedIndices[0] : -1);
+        var item = activeIdx >= 0 ? igcState.library[activeIdx] : null;
+        var fitCls = igcState.fitCover ? "w-full h-full object-cover" : "max-w-full max-h-full object-contain";
+
+        if (!item) {
+          mediaBox.innerHTML =
+            '<div class="space-y-1.5">' +
+              '<p class="text-sm font-bold text-gray-200">Nenhuma mídia selecionada</p>' +
+              '<p class="text-xs text-gray-400">Toque em <strong>Recentes ⌄</strong> ou no ícone da <strong>Câmera</strong> abaixo para escolher fotos ou vídeos.</p>' +
+            '</div>';
+        } else if (item.type === "video") {
+          mediaBox.innerHTML = '<video src="' + escapeHtml(item.url) + '" controls autoplay loop playsinline class="' + fitCls + '"></video>';
+        } else {
+          mediaBox.innerHTML = '<img src="' + escapeHtml(item.url) + '" alt="" class="' + fitCls + '" />';
+        }
+      }
+
+      function quickPublishStoryFromComposer(isCloseFriends) {
+        var activeIdx = igcState.previewIndex >= 0 ? igcState.previewIndex : (igcState.selectedIndices[0] >= 0 ? igcState.selectedIndices[0] : -1);
+        var item = activeIdx >= 0 ? igcState.library[activeIdx] : null;
+        var capInput = document.getElementById("igc-quick-caption");
+        var cap = (capInput && capInput.value ? capInput.value : "").trim();
+        if (!item && !cap) return showToast("Selecione uma mídia ou digite uma legenda.");
+        var activeBadge = getSelectedCornerBadgeInfo();
+
+        stories.push({
+          authorId: session.id,
+          authorName: session.name || "Visitante",
+          title: cap || (isCloseFriends ? "Amigos Próximos" : "Story"),
+          text: (isCloseFriends ? "★ Amigos Próximos • " : "") + cap + (igcState.musicTitle ? " ♪ " + igcState.musicTitle : ""),
+          mediaUrl: item ? item.url : "",
+          mediaType: item ? item.type : "image",
+          cornerBadge: Boolean(cornerBadgePrefs.enabled),
+          cornerPos: cornerBadgePrefs.pos || "br",
+          cornerBadgeSvg: activeBadge.svg || "",
+          closeFriends: Boolean(isCloseFriends)
+        });
+        if (capInput) capInput.value = "";
+        saveAll();
+        setOverlay("modal-ig-composer", false);
+        switchSocialSub("home");
+        renderStoriesRow();
+        showToast(isCloseFriends ? "Publicado para Amigos Próximos! ★" : "Publicado no Seu story!");
+      }
+
+      function publishFromIgComposer() {
+        var captionEl = document.getElementById("igc-caption-input");
+        var quickEl = document.getElementById("igc-quick-caption");
+        var caption = ((captionEl && captionEl.value) || (quickEl && quickEl.value) || "").trim();
+        var activeIdx = igcState.previewIndex >= 0 ? igcState.previewIndex : (igcState.selectedIndices[0] >= 0 ? igcState.selectedIndices[0] : -1);
+        var item = activeIdx >= 0 ? igcState.library[activeIdx] : null;
+
+        var cTgl = document.getElementById("igc-corner-badge-toggle");
+        var cPos = document.getElementById("igc-corner-badge-pos");
+        var cStyle = document.getElementById("igc-corner-badge-style");
+        if (cTgl) cornerBadgePrefs.enabled = Boolean(cTgl.checked);
+        if (cPos) cornerBadgePrefs.pos = cPos.value || "br";
+        if (cStyle) cornerBadgePrefs.style = cStyle.value || "auto";
+
+        if (!item && !caption) return showToast("Escolha uma mídia ou escreva uma legenda.");
+        var activeBadge = getSelectedCornerBadgeInfo();
+
+        if (igcState.mode === "STORY" || igcState.mode === "INSTANTS") {
+          stories.push({
+            authorId: session.id,
+            authorName: session.name || "Visitante",
+            title: caption || igcState.mode,
+            text: caption,
+            mediaUrl: item ? item.url : "",
+            mediaType: item ? item.type : "image",
+            cornerBadge: Boolean(cornerBadgePrefs.enabled),
+            cornerPos: cornerBadgePrefs.pos || "br",
+            cornerBadgeSvg: activeBadge.svg || ""
+          });
+          saveAll();
+          setOverlay("modal-ig-composer", false);
+          switchSocialSub("home");
+          renderStoriesRow();
+          showToast("Story publicado!");
+        } else if (igcState.mode === "REELS") {
+          var ra = document.getElementById("reel-author-label");
+          var rc = document.getElementById("reel-caption-text");
+          if (ra) ra.textContent = (session.name || "Visitante") + " • ID " + session.id;
+          if (rc) rc.textContent = caption || "Novo Reel publicado!";
+          setOverlay("modal-ig-composer", false);
+          switchSocialSub("reels");
+          showToast("Reel publicado!");
+        } else {
+          posts.unshift({
+            authorId: session.id,
+            authorName: session.name || "Visitante",
+            isAdm: session.role === "adm",
+            img: (item && item.type === "image") ? item.url : "",
+            text: caption,
+            cornerBadge: Boolean(cornerBadgePrefs.enabled),
+            cornerPos: cornerBadgePrefs.pos || "br",
+            cornerBadgeSvg: activeBadge.svg || "",
+            likes: 0,
+            liked: false,
+            saved: false,
+            comments: []
+          });
+          saveAll();
+          setOverlay("modal-ig-composer", false);
+          switchSocialSub("home");
+          renderAll();
+          showToast("Post publicado no Virtus Social!");
+        }
+        if (captionEl) captionEl.value = "";
+        if (quickEl) quickEl.value = "";
+      }
+
+      /* Marketplace, Planos, Perfil & Painel ADM */
+      function syncAuthAndProfileUI() {
+        var isAdm = session.role === "adm";
+        var isAnon = session.role === "anon";
+        var photo = getCurrentPhoto();
+
+        var btnAuth = document.getElementById("btn-header-auth");
+        var btnAdm = document.getElementById("btn-header-admin");
+        var admDrawer = document.getElementById("drawer-admin-section");
+        var btnLogout = document.getElementById("btn-drawer-logout");
+
+        if (btnAuth) {
+          btnAuth.classList.toggle("hidden", isAdm);
+          btnAuth.textContent = isAnon ? "Entrar" : "Perfil";
+        }
+        if (btnAdm) btnAdm.classList.toggle("hidden", !isAdm);
+        if (admDrawer) admDrawer.classList.toggle("hidden", !isAdm);
+        if (btnLogout) btnLogout.classList.toggle("hidden", isAnon);
+
+        var initial = (session.name || "V").charAt(0).toUpperCase();
+        var avatarHtml = photo ? '<img src="' + escapeHtml(photo) + '" alt="Avatar" class="w-full h-full object-cover" />' : escapeHtml(initial);
+
+        ["drawer-avatar-inner", "profile-avatar-trigger", "admin-avatar-inner", "social-bar-avatar-orb"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.innerHTML = avatarHtml;
+        });
+
+        var dName = document.getElementById("drawer-user-name");
+        var dId = document.getElementById("drawer-user-id");
+        var dRing = document.getElementById("drawer-avatar-ring");
+        if (dName) dName.textContent = session.name;
+        if (dId) {
+          dId.textContent = isAdm ? "ID ∞" : ("ID " + session.id);
+          dId.className = isAdm ? "text-[11px] font-extrabold text-amber-300 mt-0.5" : "text-[11px] font-semibold text-[#00e676] mt-0.5";
+        }
+        if (dRing) {
+          dRing.className = isAdm ? "w-16 h-16 rounded-full p-[2px] golden-avatar-ring flex items-center justify-center overflow-hidden" : "w-16 h-16 rounded-full p-[2px] bg-[#00e676]/60 flex items-center justify-center overflow-hidden";
+        }
+
+        var pCard = document.getElementById("profile-card-shell");
+        var pName = document.getElementById("profile-display-name");
+        var pFlag = document.getElementById("profile-flag-badge");
+        var pCountry = document.getElementById("profile-display-country");
+        var pId = document.getElementById("profile-display-id");
+        var pBio = document.getElementById("profile-display-bio");
+        var pAdmBadge = document.getElementById("profile-adm-badge-slot");
+        var pRing = document.getElementById("profile-avatar-ring");
+
+        if (pCard) pCard.className = isAdm ? "rounded-3xl golden-profile-card p-6 flex flex-col items-center text-center space-y-3" : "rounded-3xl bg-[#121517] border border-white/10 p-6 flex flex-col items-center text-center space-y-3";
+        if (pRing) pRing.className = isAdm ? "w-24 h-24 rounded-full p-[3px] golden-avatar-ring relative cursor-pointer" : "w-24 h-24 rounded-full p-[3px] bg-[#00e676]/60 relative cursor-pointer";
+        if (pName) pName.textContent = session.name;
+        if (pFlag) pFlag.textContent = session.flag || "🇧🇷";
+        if (pCountry) pCountry.textContent = (session.flag || "🇧🇷") + " " + (session.country || "Brasil");
+        if (pId) {
+          pId.textContent = isAdm ? "ID ∞" : ("ID " + session.id);
+          pId.className = isAdm ? "px-3 py-1 rounded-full golden-id-pill text-xs font-black" : "px-3 py-1 rounded-full bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676] text-xs font-extrabold";
+        }
+        if (pBio) pBio.textContent = session.bio || "Nenhuma bio adicionada ainda.";
+        if (pAdmBadge) {
+          pAdmBadge.classList.toggle("hidden", !isAdm);
+          pAdmBadge.innerHTML = SVG_GOLD_ADM + " ADM Neon";
+        }
+
+        var adminGoldSlot = document.getElementById("admin-pane-gold-badge");
+        if (adminGoldSlot) adminGoldSlot.innerHTML = SVG_GOLD_ADM;
+
+        var badgesList = document.getElementById("profile-badges-list");
+        if (badgesList) {
+          var items = [];
+          if (isAdm) items.push('<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs font-bold">' + SVG_GOLD_ADM + ' Coroa em Neon Dourado</span>');
+          if (session.plan >= 1 || !isAnon) items.push('<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/40 text-blue-300 text-xs font-bold"><span class="w-4 h-4 inline-flex">' + SVG_LEVEL_1 + '</span> Nível 1 Normal</span>');
+          if (session.plan >= 2) items.push('<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/40 text-fuchsia-300 text-xs font-bold"><span class="w-4 h-4 inline-flex">' + SVG_LEVEL_2 + '</span> Nível 2 Social</span>');
+          if (session.plan >= 3) items.push('<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-xs font-bold"><span class="w-4 h-4 inline-flex">' + SVG_LEVEL_3 + '</span> Nível 3 Fênix de Esmeralda</span>');
+          badgesList.innerHTML = items.length ? items.join("") : '<p class="text-xs text-gray-500">Faça login para conquistar o selo gratuito de Comprador.</p>';
+        }
+
+        var cartCount = document.getElementById("header-cart-count");
+        if (cartCount) cartCount.textContent = String(cart.length);
+      }
+
+      function renderProducts() {
+        var grid = document.getElementById("products-grid");
+        if (!grid) return;
+        var qEl = document.getElementById("search-input");
+        var q = (qEl && qEl.value ? qEl.value : "").toLowerCase();
+        var filtered = PRODUCTS.filter(function (p) {
+          return (activeCategory === "Todos" || p.cat === activeCategory) && (p.name.toLowerCase().indexOf(q) >= 0 || p.id.toLowerCase().indexOf(q) >= 0);
+        });
+        grid.innerHTML = filtered.map(function (p) {
+          return (
+            '<div class="rounded-2xl bg-[#121517] border border-white/10 p-4 flex flex-col justify-between gap-3 hover:border-[#00e676]/40 transition">' +
+              '<div>' +
+                '<div class="flex items-center justify-between text-[10px] font-bold text-gray-400 mb-2">' +
+                  '<span class="px-2 py-0.5 rounded-md bg-[#181c1f]">' + escapeHtml(p.cat) + '</span>' +
+                  '<span>' + escapeHtml(p.id) + '</span>' +
+                '</div>' +
+                '<h3 class="font-bold text-sm text-white">' + escapeHtml(p.name) + '</h3>' +
+              '</div>' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="text-lg font-black text-[#00e676]">R$ ' + p.price.toFixed(2).replace(".", ",") + '</span>' +
+                '<button type="button" data-open-prod="' + escapeHtml(p.id) + '" class="px-3.5 py-2 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs cursor-pointer">Ver Oferta</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("[data-open-prod]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openProductModal(btn.getAttribute("data-open-prod"));
+          });
+        });
+      }
+
+      function openProductModal(id) {
+        activeProduct = PRODUCTS.find(function (p) { return p.id === id; });
+        if (!activeProduct) return;
+        document.getElementById("prod-modal-title").textContent = activeProduct.name;
+        document.getElementById("prod-modal-price").textContent = "R$ " + activeProduct.price.toFixed(2).replace(".", ",");
+        document.getElementById("freight-result").textContent = "";
+        setOverlay("modal-product", true);
+      }
+
+      function renderNews() {
+        var box = document.getElementById("news-container");
+        if (!box) return;
+        box.innerHTML = news.map(function (n) {
+          return (
+            '<div class="rounded-2xl p-4 sm:p-5 ' + (n.golden ? "destaque-dourado" : "bg-[#121517] border border-white/10") + '">' +
+              (n.golden ? '<span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold mb-2">★ NOTÍCIA DOURADA • SUPER IMPORTANTE</span>' : "") +
+              '<h3 class="font-extrabold text-sm sm:text-base ' + (n.golden ? "text-amber-200" : "text-white") + '">' + escapeHtml(n.title) + '</h3>' +
+              '<p class="text-xs sm:text-sm text-gray-300 mt-1">' + escapeHtml(n.body) + '</p>' +
+              (n.golden ? '<button type="button" data-nav="social" class="mt-3 px-4 py-2 rounded-xl bg-amber-400 text-[#0b0d0e] font-bold text-xs cursor-pointer">✦ Abrir Virtus Social</button>' : "") +
+            '</div>'
+          );
+        }).join("");
+        box.querySelectorAll("[data-nav]").forEach(function (btn) {
+          btn.addEventListener("click", function () { switchView(btn.getAttribute("data-nav")); });
+        });
+      }
+
+      function renderSocialLinks() {
+        var dEl = document.getElementById("drawer-social-links");
+        var fEl = document.getElementById("footer-social-icons");
+        if (dEl) {
+          dEl.innerHTML = SOCIAL_LINKS.map(function (s) {
+            return '<a href="' + escapeHtml(s.url) + '" class="px-2.5 py-2 rounded-lg bg-[#181c1f] border border-white/5 text-gray-200 hover:border-[#00e676]/40 truncate">' + escapeHtml(s.name) + '</a>';
+          }).join("");
+        }
+        if (fEl) {
+          fEl.innerHTML = SOCIAL_LINKS.slice(0, 6).map(function (s) {
+            return '<a href="' + escapeHtml(s.url) + '" title="' + escapeHtml(s.name) + '" class="px-3 py-1.5 rounded-full bg-[#121517] border border-white/10 text-[11px] font-semibold text-gray-300 hover:border-[#00e676]/50 hover:text-[#00e676]">' + escapeHtml(s.name) + '</a>';
+          }).join("");
+        }
+      }
+
+      function renderMarquee() {
+        var track = document.getElementById("payment-marquee-track");
+        if (!track) return;
+        var chunk = PAYMENT_BADGES.map(function (name) {
+          return '<span class="px-4 py-1.5 rounded-xl bg-[#121517] border border-white/10 text-xs font-bold text-gray-300 whitespace-nowrap">' + escapeHtml(name) + '</span>';
+        }).join("");
+        track.innerHTML = chunk + chunk;
+      }
+
+      function updateAdminStats() {
+        var sE = document.getElementById("stat-entries");
+        var sB = document.getElementById("stat-buy-clicks");
+        var sP = document.getElementById("stat-products");
+        var sS = document.getElementById("stat-social");
+        var logEl = document.getElementById("admin-activity-log");
+        if (sE) sE.textContent = String(metrics.entries || 0);
+        if (sB) sB.textContent = String(metrics.buyClicks || 0);
+        if (sP) sP.textContent = String(PRODUCTS.length);
+        if (sS) sS.textContent = String(posts.length + stories.length);
+        if (logEl) {
+          var logs = Array.isArray(metrics.log) ? metrics.log : [];
+          logEl.innerHTML = logs.length
+            ? logs.map(function (l) { return '<div class="p-2 rounded-lg bg-[#0b0d0e] border border-white/5"><span class="text-amber-300 font-bold">[' + escapeHtml(l.time) + ']</span> ' + escapeHtml(l.text) + '</div>'; }).join("")
+            : '<p class="text-gray-500">Sem atividades registradas ainda.</p>';
+        }
+        updateSnapshotUI();
+      }
+
+      function renderAll() {
+        var p1 = document.getElementById("plan-svg-1");
+        var p2 = document.getElementById("plan-svg-2");
+        var p3 = document.getElementById("plan-svg-3");
+        if (p1) p1.innerHTML = SVG_LEVEL_1;
+        if (p2) p2.innerHTML = SVG_LEVEL_2;
+        if (p3) p3.innerHTML = SVG_LEVEL_3;
+        syncAuthAndProfileUI();
+        renderProducts();
+        renderNews();
+        renderSocialLinks();
+        renderMarquee();
+        updateAdminStats();
+        if (activeView === "social") {
+          if (activeSocialSub === "home") renderSocialHome();
+          else if (activeSocialSub === "reels") renderReelsStage();
+          else if (activeSocialSub === "chat") renderChat();
+          else if (activeSocialSub === "search") renderSearchUI();
+          else if (activeSocialSub === "profile") renderInstagramSocialProfile();
+        }
+      }
+
+      function handlePhotoUpload(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            var max = 400;
+            var w = img.width, h = img.height;
+            if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+            else if (h > max) { w = Math.round(w * max / h); h = max; }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            profiles[session.id] = Object.assign({}, profiles[session.id] || {}, { photo: canvas.toDataURL("image/jpeg", 0.78) });
+            saveAll();
+            syncAuthAndProfileUI();
+            renderStoriesRow();
+            showToast("Foto de perfil atualizada e salva!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function onClick(id, fn) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", fn);
+      }
+
+      function bindComposerTools() {
+        var drawer = document.getElementById("igc-tool-drawer");
+        var drawerTitle = document.getElementById("igc-tool-drawer-title");
+        var drawerBody = document.getElementById("igc-tool-drawer-body");
+
+        onClick("btn-igc-collapse-tools", function () {
+          var tb = document.getElementById("igc-right-toolbar");
+          if (tb) tb.classList.toggle("is-collapsed");
+        });
+
+        onClick("btn-igc-close-tool-drawer", function () {
+          if (drawer) drawer.classList.add("hidden");
+        });
+
+        document.querySelectorAll("[data-igc-tool]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var tool = btn.getAttribute("data-igc-tool");
+            if (!drawer || !drawerTitle || !drawerBody) return;
+            drawer.classList.remove("hidden");
+
+            if (tool === "text") {
+              drawerTitle.textContent = "Texto na mídia";
+              drawerBody.innerHTML =
+                '<input id="igc-txt-inp" type="text" placeholder="Digite o texto..." class="w-full h-9 px-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white" />' +
+                '<div class="flex gap-2"><button id="igc-txt-apply" type="button" class="px-3 py-1.5 rounded-lg bg-[#3897f0] text-white font-bold cursor-pointer">Aplicar</button><button id="igc-txt-clear" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 text-gray-200 cursor-pointer">Limpar</button></div>';
+              document.getElementById("igc-txt-apply").addEventListener("click", function () {
+                var val = document.getElementById("igc-txt-inp").value.trim();
+                var ov = document.getElementById("igc-overlay-text");
+                var ovVal = document.getElementById("igc-overlay-text-val");
+                if (val && ov && ovVal) { ovVal.textContent = val; ov.classList.remove("hidden"); }
+                drawer.classList.add("hidden");
+              });
+              document.getElementById("igc-txt-clear").addEventListener("click", function () {
+                var ov = document.getElementById("igc-overlay-text");
+                if (ov) ov.classList.add("hidden");
+                drawer.classList.add("hidden");
+              });
+            } else if (tool === "sticker") {
+              drawerTitle.textContent = "Figurinhas";
+              var stickers = ["🔥", "✨", "👑", "💚", "⚡", "🎯", "✕"];
+              drawerBody.innerHTML = '<div class="flex flex-wrap gap-2">' + stickers.map(function (st) {
+                return '<button type="button" data-pick-st="' + st + '" class="px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-sm cursor-pointer">' + st + '</button>';
+              }).join("") + '</div>';
+              drawerBody.querySelectorAll("[data-pick-st]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  var pick = b.getAttribute("data-pick-st");
+                  var ov = document.getElementById("igc-overlay-sticker");
+                  if (!ov) return;
+                  if (pick === "✕") ov.classList.add("hidden");
+                  else { ov.textContent = pick; ov.classList.remove("hidden"); }
+                  drawer.classList.add("hidden");
+                });
+              });
+            } else if (tool === "music") {
+              drawerTitle.textContent = "Músicas";
+              drawerBody.innerHTML =
+                '<input id="igc-music-inp" type="text" placeholder="Nome da música ou artista..." class="w-full h-9 px-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white" />' +
+                '<button id="igc-music-apply" type="button" class="px-3 py-1.5 rounded-lg bg-[#3897f0] text-white font-bold cursor-pointer">Adicionar ♪</button>';
+              document.getElementById("igc-music-apply").addEventListener("click", function () {
+                var m = document.getElementById("igc-music-inp").value.trim();
+                igcState.musicTitle = m;
+                var ov = document.getElementById("igc-overlay-music");
+                if (ov) {
+                  if (m) { ov.textContent = "♪ " + m; ov.classList.remove("hidden"); }
+                  else ov.classList.add("hidden");
+                }
+                drawer.classList.add("hidden");
+              });
+            } else if (tool === "restyle") {
+              drawerTitle.textContent = "Reestilizar (Filtros)";
+              var filters = [
+                { k: "igc-filter-normal", l: "Normal" },
+                { k: "igc-filter-vivid", l: "Vívido" },
+                { k: "igc-filter-bw", l: "P&B" },
+                { k: "igc-filter-gold", l: "Dourado" },
+                { k: "igc-filter-neon", l: "Neon" }
+              ];
+              drawerBody.innerHTML = '<div class="flex flex-wrap gap-1.5">' + filters.map(function (f) {
+                return '<button type="button" data-flt="' + f.k + '" class="px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 font-bold cursor-pointer">' + f.l + '</button>';
+              }).join("") + '</div>';
+              drawerBody.querySelectorAll("[data-flt]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  igcState.filterClass = b.getAttribute("data-flt");
+                  renderIgcPreview();
+                  drawer.classList.add("hidden");
+                });
+              });
+            } else if (tool === "ailabel") {
+              igcState.aiLabeled = !igcState.aiLabeled;
+              var ovAi = document.getElementById("igc-overlay-ai");
+              if (ovAi) ovAi.classList.toggle("hidden", !igcState.aiLabeled);
+              drawer.classList.add("hidden");
+              showToast(igcState.aiLabeled ? "Marcado como Rotulado como IA." : "Rótulo de IA removido.");
+            } else if (tool === "effects") {
+              drawerTitle.textContent = "Efeitos";
+              var effs = [
+                { k: "", l: "Nenhum" },
+                { k: "igc-effect-vignette", l: "Vinheta" },
+                { k: "igc-effect-glow", l: "Brilho Neon" },
+                { k: "igc-effect-frame", l: "Borda" }
+              ];
+              drawerBody.innerHTML = '<div class="flex flex-wrap gap-1.5">' + effs.map(function (ef) {
+                return '<button type="button" data-eff="' + ef.k + '" class="px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 font-bold cursor-pointer">' + ef.l + '</button>';
+              }).join("") + '</div>';
+              drawerBody.querySelectorAll("[data-eff]").forEach(function (b) {
+                b.addEventListener("click", function () {
+                  igcState.effectClass = b.getAttribute("data-eff");
+                  renderIgcPreview();
+                  drawer.classList.add("hidden");
+                });
+              });
+            } else if (tool === "mention") {
+              drawerTitle.textContent = "Mencionar (@)";
+              drawerBody.innerHTML =
+                '<input id="igc-men-inp" type="text" placeholder="@usuario ou ID..." class="w-full h-9 px-3 rounded-xl bg-black/50 border border-white/15 text-xs text-white" />' +
+                '<button id="igc-men-apply" type="button" class="px-3 py-1.5 rounded-lg bg-[#3897f0] text-white font-bold cursor-pointer">Mencionar</button>';
+              document.getElementById("igc-men-apply").addEventListener("click", function () {
+                var val = document.getElementById("igc-men-inp").value.trim();
+                var ov = document.getElementById("igc-overlay-mention");
+                if (ov) {
+                  if (val) { ov.textContent = val.charAt(0) === "@" ? val : ("@" + val); ov.classList.remove("hidden"); }
+                  else ov.classList.add("hidden");
+                }
+                drawer.classList.add("hidden");
+              });
+            } else if (tool === "draw") {
+              igcState.drawActive = !igcState.drawActive;
+              var cvs = document.getElementById("igc-draw-canvas");
+              if (cvs) {
+                cvs.classList.toggle("hidden", !igcState.drawActive && !cvs.dataset.hasDrawing);
+                if (igcState.drawActive) {
+                  cvs.width = cvs.offsetWidth || 360;
+                  cvs.height = cvs.offsetHeight || 360;
+                }
+              }
+              drawerBody.innerHTML =
+                '<div class="flex items-center justify-between">' +
+                  '<span>Desenho livre: <strong>' + (igcState.drawActive ? "Ativado" : "Pausado") + '</strong></span>' +
+                  '<button id="igc-draw-clear" type="button" class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 font-bold cursor-pointer">Limpar traços</button>' +
+                '</div>';
+              var clr = document.getElementById("igc-draw-clear");
+              if (clr && cvs) {
+                clr.addEventListener("click", function () {
+                  var ctx = cvs.getContext("2d");
+                  if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
+                  cvs.dataset.hasDrawing = "";
+                  igcState.drawActive = false;
+                  cvs.classList.add("hidden");
+                  drawer.classList.add("hidden");
+                });
+              }
+            } else if (tool === "save") {
+              drawer.classList.add("hidden");
+              showToast("Rascunho salvo localmente.");
+            } else if (tool === "more") {
+              drawerTitle.textContent = "Mais opções";
+              drawerBody.innerHTML = '<button id="igc-reset-all" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold cursor-pointer">Resetar edições visuais</button>';
+              document.getElementById("igc-reset-all").addEventListener("click", function () {
+                igcState.filterClass = "igc-filter-normal";
+                igcState.effectClass = "";
+                igcState.aiLabeled = false;
+                igcState.musicTitle = "";
+                ["igc-overlay-text", "igc-overlay-sticker", "igc-overlay-music", "igc-overlay-ai", "igc-overlay-mention", "igc-draw-canvas"].forEach(function (id) {
+                  var el = document.getElementById(id);
+                  if (el) el.classList.add("hidden");
+                });
+                renderIgcPreview();
+                drawer.classList.add("hidden");
+              });
+            }
+          });
+        });
+
+        var drawCanvas = document.getElementById("igc-draw-canvas");
+        if (drawCanvas) {
+          var drawing = false;
+          var getPt = function (ev) {
+            var rect = drawCanvas.getBoundingClientRect();
+            var src = (ev.touches && ev.touches[0]) ? ev.touches[0] : ev;
+            return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+          };
+          var startDraw = function (ev) {
+            if (!igcState.drawActive) return;
+            drawing = true;
+            drawCanvas.dataset.hasDrawing = "1";
+            var ctx = drawCanvas.getContext("2d");
+            var pt = getPt(ev);
+            ctx.strokeStyle = "#facc15";
+            ctx.lineWidth = 4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(pt.x, pt.y);
+          };
+          var moveDraw = function (ev) {
+            if (!drawing || !igcState.drawActive) return;
+            ev.preventDefault();
+            var ctx = drawCanvas.getContext("2d");
+            var pt = getPt(ev);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+          };
+          var endDraw = function () { drawing = false; };
+
+          drawCanvas.addEventListener("mousedown", startDraw);
+          drawCanvas.addEventListener("mousemove", moveDraw);
+          window.addEventListener("mouseup", endDraw);
+          drawCanvas.addEventListener("touchstart", startDraw, { passive: false });
+          drawCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+          window.addEventListener("touchend", endDraw);
+        }
+      }
+
+      function bindEvents() {
+        onClick("btn-open-drawer", function () { setOverlay("left-drawer-backdrop", true); });
+        onClick("btn-social-open-drawer", function () { setOverlay("left-drawer-backdrop", true); });
+        onClick("btn-close-drawer", function () { setOverlay("left-drawer-backdrop", false); });
+        var backdrop = document.getElementById("left-drawer-backdrop");
+        if (backdrop) {
+          backdrop.addEventListener("click", function (e) {
+            if (e.target.id === "left-drawer-backdrop") setOverlay("left-drawer-backdrop", false);
+          });
+        }
+        onClick("btn-brand-home", function () { switchView("marketplace"); });
+        onClick("btn-drawer-user-orb", function () { switchView("profile"); });
+
+        document.querySelectorAll("[data-nav]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchView(btn.getAttribute("data-nav"));
+          });
+        });
+
+        document.querySelectorAll("[data-admin-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var tab = btn.getAttribute("data-admin-tab");
+            switchView("admin");
+            document.querySelectorAll(".admin-tab-btn").forEach(function (b) {
+              b.classList.toggle("active", b.getAttribute("data-admin-tab") === tab);
+            });
+            document.querySelectorAll("[data-admin-pane]").forEach(function (p) {
+              p.classList.toggle("hidden", p.getAttribute("data-admin-pane") !== tab);
+            });
+          });
+        });
+
+        document.querySelectorAll("[data-vr-theme]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applySocialTheme(btn.getAttribute("data-vr-theme"));
+          });
+        });
+        applySocialTheme(socialTheme);
+
+        document.querySelectorAll("#social-bottom-bar [data-social-sub]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchView("social");
+            switchSocialSub(btn.getAttribute("data-social-sub"));
+          });
+        });
+
+        onClick("btn-social-activity-toggle", function () {
+          var box = document.getElementById("social-activity-box");
+          var sum = document.getElementById("social-activity-summary");
+          var myLikes = posts.reduce(function (acc, p) { return acc + (p.liked ? 1 : 0); }, 0);
+          if (sum) sum.textContent = "Você curtiu " + myLikes + " post(s) e segue " + following.length + " conta(s).";
+          if (box) box.classList.toggle("hidden");
+        });
+        onClick("btn-close-activity-box", function () {
+          var box = document.getElementById("social-activity-box");
+          if (box) box.classList.add("hidden");
+        });
+
+        onClick("btn-deny-gallery-perm", function () {
+          setOverlay("modal-gallery-perm", false);
+          showToast("Permissão da galeria não concedida.");
+        });
+        onClick("btn-allow-gallery-perm", function () {
+          setOverlay("modal-gallery-perm", false);
+          var gInp = document.getElementById("story-gallery-file");
+          if (gInp) gInp.click();
+        });
+        var storyGalInp = document.getElementById("story-gallery-file");
+        if (storyGalInp) {
+          storyGalInp.addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var isVideo = (file.type || "").indexOf("video/") === 0;
+            var url = URL.createObjectURL(file);
+            var activeBadge = getSelectedCornerBadgeInfo();
+            var newStory = {
+              authorId: session.id,
+              authorName: session.name || "Visitante",
+              title: isVideo ? "Vídeo do Story" : "Foto do Story",
+              text: file.name,
+              mediaUrl: url,
+              mediaType: isVideo ? "video" : "image",
+              cornerBadge: Boolean(cornerBadgePrefs.enabled),
+              cornerPos: cornerBadgePrefs.pos || "br",
+              cornerBadgeSvg: activeBadge.svg || ""
+            };
+            stories.push(newStory);
+            saveAll();
+            renderStoriesRow();
+            openStoryViewer(newStory);
+            storyGalInp.value = "";
+          });
+        }
+        onClick("btn-close-story-viewer", function () { setOverlay("modal-story-viewer", false); });
+        onClick("btn-story-viewer-add", function () {
+          setOverlay("modal-story-viewer", false);
+          setOverlay("modal-gallery-perm", true);
+        });
+
+        onClick("btn-social-quick-create", function () { openIgComposer("POST"); });
+        onClick("btn-ig-open-create-modal", function () { openIgComposer("POST"); });
+        onClick("btn-igc-close", function () { setOverlay("modal-ig-composer", false); });
+        onClick("btn-igc-next", function () { setIgcStep(2); });
+        onClick("btn-igc-quick-next", function () { setIgcStep(2); });
+        onClick("btn-igc-back-step1", function () { setIgcStep(1); });
+        onClick("btn-igc-share", publishFromIgComposer);
+        onClick("btn-igc-send-story", function () { quickPublishStoryFromComposer(false); });
+        onClick("btn-igc-send-close-friends", function () { quickPublishStoryFromComposer(true); });
+
+        onClick("btn-igc-fit-toggle", function () {
+          igcState.fitCover = !igcState.fitCover;
+          renderIgcPreview();
+        });
+
+        onClick("btn-igc-recent-picker", function () {
+          var gInp = document.getElementById("igc-gallery-file");
+          if (gInp) gInp.click();
+        });
+
+        onClick("btn-igc-multiselect", function () {
+          igcState.multiSelect = !igcState.multiSelect;
+          var btn = document.getElementById("btn-igc-multiselect");
+          if (btn) {
+            btn.classList.toggle("bg-[#3897f0]", igcState.multiSelect);
+            btn.classList.toggle("text-white", igcState.multiSelect);
+          }
+          renderIgcGrid();
+        });
+
+        document.querySelectorAll("#modal-ig-composer .igc-mode-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setIgcMode(btn.getAttribute("data-igc-mode"));
+          });
+        });
+
+        function ingestComposerFiles(fileList) {
+          if (!fileList || !fileList.length) return;
+          Array.prototype.forEach.call(fileList, function (f) {
+            var isVid = (f.type || "").indexOf("video/") === 0;
+            igcState.library.unshift({
+              type: isVid ? "video" : "image",
+              url: URL.createObjectURL(f),
+              name: f.name
+            });
+          });
+          igcState.previewIndex = 0;
+          igcState.selectedIndices = [0];
+          renderIgcGrid();
+          renderIgcPreview();
+        }
+
+        var igcGalInp = document.getElementById("igc-gallery-file");
+        if (igcGalInp) {
+          igcGalInp.addEventListener("change", function (e) {
+            ingestComposerFiles(e.target.files);
+            e.target.value = "";
+          });
+        }
+        var igcCamInp = document.getElementById("igc-camera-file");
+        if (igcCamInp) {
+          igcCamInp.addEventListener("change", function (e) {
+            ingestComposerFiles(e.target.files);
+            e.target.value = "";
+          });
+        }
+
+        ["igc-corner-badge-toggle", "igc-corner-badge-pos", "igc-corner-badge-style"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("change", function () {
+              var tgl = document.getElementById("igc-corner-badge-toggle");
+              var pos = document.getElementById("igc-corner-badge-pos");
+              var sty = document.getElementById("igc-corner-badge-style");
+              if (tgl) cornerBadgePrefs.enabled = Boolean(tgl.checked);
+              if (pos) cornerBadgePrefs.pos = pos.value || "br";
+              if (sty) cornerBadgePrefs.style = sty.value || "auto";
+              saveAll();
+              if (igcState.step === 2) setIgcStep(2);
+            });
+          }
+        });
+
+        bindComposerTools();
+
+        onClick("btn-ig-toggle-edit", function () {
+          var form = document.getElementById("ig-edit-form");
+          if (form) form.classList.toggle("hidden");
+        });
+        onClick("btn-ig-save-edit", function () {
+          var n = (document.getElementById("ig-edit-name-input").value || "").trim();
+          var b = (document.getElementById("ig-edit-bio-input").value || "").trim();
+          if (n) session.name = n;
+          session.bio = b;
+          saveAll();
+          document.getElementById("ig-edit-form").classList.add("hidden");
+          syncAuthAndProfileUI();
+          renderInstagramSocialProfile();
+          renderStoriesRow();
+          showToast("Perfil atualizado!");
+        });
+        onClick("btn-ig-share-profile", function () {
+          showToast("Perfil ID " + session.id + " copiado.");
+        });
+        onClick("btn-ig-add-highlight", function () {
+          highlights.push({ title: "Destaque " + (highlights.length + 1) });
+          saveAll();
+          renderInstagramSocialProfile();
+          showToast("Destaque adicionado!");
+        });
+        onClick("btn-ig-avatar-upload", function () {
+          var inp = document.getElementById("prof-photo-file");
+          if (inp) inp.click();
+        });
+
+        onClick("btn-reel-back-home", function () { switchSocialSub("home"); });
+        onClick("btn-reel-add-top", function () { openIgComposer("REELS"); });
+        onClick("btn-reel-friends-filter", function () {
+          reelState.friendsOnly = !reelState.friendsOnly;
+          showToast(reelState.friendsOnly ? "Filtro Amigos ativo" : "Todos os Reels");
+        });
+        onClick("btn-reel-next-slide", function () {
+          reelState.slideIdx += 1;
+          showToast("Sem mais vídeos no momento.");
+        });
+        onClick("btn-reel-see-more", function () { showToast("Sem legenda adicional disponível."); });
+        onClick("btn-reel-like", function () {
+          reelState.liked = !reelState.liked;
+          reelState.likes = Math.max(0, reelState.likes + (reelState.liked ? 1 : -1));
+          renderReelsStage();
+        });
+        onClick("btn-reel-comment", function () {
+          reelState.comments += 1;
+          renderReelsStage();
+          showToast("Comentário registrado.");
+        });
+        onClick("btn-reel-share", function () { showToast("Link do Reel copiado."); });
+        onClick("btn-reel-save", function () {
+          reelState.saved = !reelState.saved;
+          showToast(reelState.saved ? "Salvo." : "Removido dos salvos.");
+        });
+        onClick("btn-reel-why", function () {
+          var pop = document.getElementById("reel-why-popover");
+          if (pop) pop.classList.toggle("hidden");
+        });
+
+        onClick("btn-social-chat-send", function () {
+          var inp = document.getElementById("social-chat-input");
+          var txt = (inp && inp.value ? inp.value : "").trim();
+          if (!txt) return;
+          messages.push({ sender: session.name || "Visitante", text: txt });
+          inp.value = "";
+          saveAll();
+          renderChat();
+        });
+
+        var sSocInp = document.getElementById("social-search-input");
+        if (sSocInp) {
+          sSocInp.addEventListener("input", runSocialSearch);
+          sSocInp.addEventListener("change", function () {
+            var val = sSocInp.value.trim();
+            if (!val) return;
+            searchHistory = [val].concat(searchHistory.filter(function (x) { return x !== val; })).slice(0, 8);
+            saveAll();
+            renderSearchUI();
+          });
+        }
+        onClick("btn-social-search-clear", function () {
+          if (sSocInp) sSocInp.value = "";
+          runSocialSearch();
+        });
+        document.querySelectorAll("[data-reel-type]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var typeName = btn.getAttribute("data-reel-type");
+            searchHistory = [typeName].concat(searchHistory.filter(function (x) { return x !== typeName; })).slice(0, 8);
+            saveAll();
+            renderSearchUI();
+            showToast("Tipo de Reel: " + typeName);
+          });
+        });
+
+        onClick("btn-header-auth", function () {
+          if (session.role === "anon") setOverlay("modal-auth", true);
+          else switchView("profile");
+        });
+        onClick("btn-header-admin", function () { switchView("admin"); });
+        onClick("btn-close-auth", function () { setOverlay("modal-auth", false); });
+
+        onClick("btn-login-client", function () {
+          var id = String(Math.floor(100 + Math.random() * 899));
+          session = { role: "client", id: id, name: "Cliente Virtus", flag: "🇧🇷", country: "Brasil", bio: "", plan: 1 };
+          pushActivity("Cliente entrou (ID " + id + ")");
+          saveAll();
+          closeAllOverlays();
+          renderAll();
+          showToast("Bem-vindo! Selo Normal Nível 1 ativado.");
+        });
+
+        onClick("btn-login-adm", function () {
+          session = { role: "adm", id: "∞", name: "Virtus", flag: "🇧🇷", country: "Brasil", bio: "Fundador & ADM da VIRTUS SHOP.", plan: 3 };
+          pushActivity("ADM Virtus (ID ∞) entrou");
+          saveAll();
+          closeAllOverlays();
+          renderAll();
+          showToast("👑 Modo ADM (Virtus • ID ∞) com Coroa em Neon Dourado ativo!");
+        });
+
+        onClick("btn-drawer-logout", function () {
+          session = { role: "anon", id: "892", name: "Visitante", flag: "🇧🇷", country: "Brasil", bio: "", plan: 0 };
+          saveAll();
+          switchView("social");
+          renderAll();
+          showToast("Você saiu da conta.");
+        });
+
+        var triggerPhoto = function () {
+          var inp = document.getElementById("prof-photo-file");
+          if (inp) inp.click();
+        };
+        ["btn-profile-change-photo", "profile-avatar-trigger", "btn-admin-change-photo", "admin-avatar-trigger"].forEach(function (id) {
+          onClick(id, triggerPhoto);
+        });
+        var photoInp = document.getElementById("prof-photo-file");
+        if (photoInp) photoInp.addEventListener("change", handlePhotoUpload);
+
+        onClick("btn-save-profile", function () {
+          var name = (document.getElementById("edit-prof-name").value || "").trim();
+          var flagVal = (document.getElementById("edit-prof-flag").value || "🇧🇷|Brasil").split("|");
+          var bio = (document.getElementById("edit-prof-bio").value || "").trim();
+          if (name) session.name = name;
+          session.flag = flagVal[0];
+          session.country = flagVal[1];
+          session.bio = bio;
+          saveAll();
+          renderAll();
+          showToast("Perfil salvo com sucesso!");
+        });
+
+        onClick("btn-header-cart", function () {
+          var list = document.getElementById("cart-items-list");
+          list.innerHTML = cart.length
+            ? cart.map(function (c) { return '<div class="p-2.5 rounded-xl bg-[#0b0d0e] flex justify-between"><span>' + escapeHtml(c.name) + '</span><strong class="text-[#00e676]">R$ ' + c.price.toFixed(2).replace(".", ",") + '</strong></div>'; }).join("")
+            : '<p class="text-xs text-gray-500 text-center py-4">Seu carrinho está vazio.</p>';
+          setOverlay("modal-cart", true);
+        });
+        onClick("btn-close-cart", function () { setOverlay("modal-cart", false); });
+        onClick("btn-clear-cart", function () {
+          cart = [];
+          saveAll();
+          syncAuthAndProfileUI();
+          setOverlay("modal-cart", false);
+          showToast("Carrinho limpo.");
+        });
+
+        onClick("btn-close-product", function () { setOverlay("modal-product", false); });
+        onClick("btn-calc-freight", function () {
+          var cep = (document.getElementById("freight-cep-input").value || "").trim();
+          document.getElementById("freight-result").textContent = cep.length >= 5 ? "Frete Grátis Full • Entrega estimada em 2 dias úteis." : "Digite um CEP válido.";
+        });
+        onClick("btn-prod-add-cart", function () {
+          if (activeProduct) {
+            cart.push(activeProduct);
+            saveAll();
+            syncAuthAndProfileUI();
+            showToast("Adicionado ao carrinho!");
+          }
+        });
+        onClick("btn-prod-buy-ml", function () {
+          metrics.buyClicks = (metrics.buyClicks || 0) + 1;
+          pushActivity("Clique de compra: " + (activeProduct ? activeProduct.name : "Produto"));
+          saveAll();
+          updateAdminStats();
+          showToast("Redirecionando ao Mercado Livre...");
+        });
+
+        var mSearch = document.getElementById("search-input");
+        if (mSearch) {
+          mSearch.addEventListener("input", renderProducts);
+          mSearch.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); renderProducts(); }
+          });
+        }
+        onClick("btn-search-submit", function () {
+          renderProducts();
+          var g = document.getElementById("products-grid");
+          if (g) g.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        document.querySelectorAll(".cat-pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeCategory = btn.getAttribute("data-cat");
+            document.querySelectorAll(".cat-pill").forEach(function (b) {
+              b.className = b === btn
+                ? "cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#00e676] text-[#0b0d0e] font-bold text-xs cursor-pointer"
+                : "cat-pill shrink-0 px-4 h-10 rounded-xl bg-[#121517] border border-white/10 text-gray-300 font-semibold text-xs hover:border-[#00e676]/40 cursor-pointer";
+            });
+            renderProducts();
+          });
+        });
+
+        document.querySelectorAll(".btn-pick-plan").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            session.plan = Number(btn.getAttribute("data-plan"));
+            saveAll();
+            syncAuthAndProfileUI();
+            showToast("Plano Nível " + session.plan + " ativado!");
+          });
+        });
+
+        onClick("btn-save-snapshot", savePerfectSnapshot);
+        onClick("btn-restore-snapshot", restorePerfectSnapshot);
+
+        onClick("btn-admin-add-news", function () {
+          var title = (document.getElementById("admin-news-title").value || "").trim();
+          var body = (document.getElementById("admin-news-body").value || "").trim();
+          var golden = Boolean(document.getElementById("admin-news-golden").checked);
+          if (!title || !body) return showToast("Preencha título e mensagem.");
+          news.unshift({ title: title, body: body, golden: golden });
+          document.getElementById("admin-news-title").value = "";
+          document.getElementById("admin-news-body").value = "";
+          saveAll();
+          renderNews();
+          showToast("Aviso publicado!");
+        });
+
+        ["btn-floating-ai", "btn-hero-ai", "btn-drawer-ai"].forEach(function (id) {
+          onClick(id, function () {
+            closeAllOverlays();
+            setOverlay("modal-ai", true);
+          });
+        });
+        onClick("btn-close-ai", function () { setOverlay("modal-ai", false); });
+        onClick("btn-ai-send", function () {
+          var inp = document.getElementById("ai-chat-input");
+          var q = (inp && inp.value ? inp.value : "").trim();
+          if (!q) return;
+          var box = document.getElementById("ai-chat-box");
+          box.innerHTML += '<p class="text-right text-gray-300"><strong>Você:</strong> ' + escapeHtml(q) + '</p><p><strong class="text-[#00e676]">IA:</strong> Recebido! No Virtus Social você troca de tema (Colorido, Preto ou Branco), publica com o botão + e pode deixar selos no canto das fotos.</p>';
+          inp.value = "";
+          box.scrollTop = box.scrollHeight;
+        });
+      }
+
+      window.addEventListener("scroll", function () {
+        if (activeView !== "social" || activeSocialSub !== "home") return;
+        var followedPosts = posts.filter(function (p) {
+          return String(p.authorId) === String(session.id) || following.indexOf(String(p.authorId)) >= 0;
+        });
+        if (!followedPosts.length) return;
+        if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 160)) {
+          followedInfiniteMultiplier += 1;
+          renderSocialHome();
+        }
+      }, { passive: true });
+
+      function runSafe(label, fn) {
+        try {
+          fn();
+        } catch (err) {
+          console.error("[VIRTUS] Erro em " + label + ":", err);
+        }
+      }
+
+      function boot() {
+        runSafe("closeAllOverlays", closeAllOverlays);
+
+        runSafe("metrics", function () {
+          metrics.entries = (metrics.entries || 0) + 1;
+          pushActivity("Acesso ao site");
+        });
+
+        runSafe("saveAll", saveAll);
+        runSafe("bindEvents", bindEvents);
+        runSafe("renderAll", renderAll);
+        runSafe("switchView", function () {
+          switchView("social");
+        });
+
+        runSafe("snapshot", function () {
+          if (!safeRead(KEYS.snapshot, null)) savePerfectSnapshot();
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
